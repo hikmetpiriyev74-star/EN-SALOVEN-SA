@@ -2,7 +2,7 @@
 // Taşıma ya da numara değişikliğinde sadece bu dosya değişir.
 window.AYAR = {
   // Apps Script "Web uygulaması URL'si" (…/exec ile biter). Boşken site örnek ürünleri gösterir.
-  SCRIPT_URL: "",
+  SCRIPT_URL: "https://script.google.com/macros/s/AKfycbxKLVL8HnLXL5fqHHLd8JZyZxfDdrcWd1vYPcchK8iqt-Sx-T311ZoschneRm-qLZUW/exec",
 
   // WhatsApp sipariş hattı (başında 90, boşluksuz)
   WA_NUMARA: "905436580502",
