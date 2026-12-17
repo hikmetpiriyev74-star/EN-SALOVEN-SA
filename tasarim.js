@@ -97,7 +97,7 @@
       if (renkMi(x.c)) d.c = x.c;
       if ([400, 500, 600, 700].includes(Number(x.w))) d.w = Number(x.w);
       if (x.i === 0 || x.i === 1) d.i = x.i;
-      d.l = sayi(x.l, -0.05, 0.6, d.l);
+      d.l = sayi(x.l, -0.05, 1, d.l);
     });
     return a;
   }

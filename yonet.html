@@ -759,7 +759,7 @@ function gorunumCiz() {
         ${renkAlan("Renk", p + "c", d.c)}
         <div class="g-alan"><label>Kalınlık</label><select data-g="${p}w">${[[400, "Normal"], [500, "Orta"], [600, "Yarı kalın"], [700, "Kalın"]].map(([v, ad]) => `<option value="${v}" ${d.w === v ? "selected" : ""}>${ad}</option>`).join("")}</select></div>
         <div class="g-alan"><label>Stil</label><select data-g="${p}i"><option value="0" ${d.i ? "" : "selected"}>Düz</option><option value="1" ${d.i ? "selected" : ""}>Eğik (italik)</option></select></div>
-        ${aralik("Harf aralığı", p + "l", d.l, -0.05, 0.6, 0.01, " em")}
+        ${aralik("Harf aralığı", p + "l", d.l, -0.05, 1, 0.01, " em")}
       </div></div>`;
   }).join("");
   $("#gorunumAlanlar").innerHTML = h;
@@ -780,7 +780,7 @@ function gAyarla(yol, deger) {
   const p = yol.split("."); let o = G;
   for (let i = 0; i < p.length - 1; i++) o = o[p[i]];
   const son = p[p.length - 1];
-  if (["s", "l", "h", "g"].includes(son)) deger = Number(deger);
+  if (["s", "l", "h", "g", "kh"].includes(son)) deger = Number(deger);
   else if (["w", "i", "b"].includes(son)) deger = Number(deger);
   o[son] = deger;
   G = T.birlestir(G);
