@@ -144,16 +144,17 @@ body:has(.m-perde.acik) .wa-yuzen{opacity:0;pointer-events:none}
 .baslik h2{font-family:var(--baslik-f);font-weight:var(--baslik-w);font-style:var(--baslik-i);font-size:var(--baslik-s);letter-spacing:var(--baslik-l);color:var(--baslik-c);line-height:1.05}
 
 /* Kategori + arama */
-.arac{display:flex;gap:16px;align-items:center;justify-content:space-between;margin-bottom:34px}
+.arac{display:flex;gap:16px;align-items:center;justify-content:space-between;margin-bottom:34px;position:relative}
 /* Kategori düğmeleri soldan sağa, durmadan, kesintisiz kayar; üstüne gelince veya dokununca durur */
-.kategoriler{flex:1;min-width:0;overflow:hidden;padding:2px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
-.kt{display:flex;width:max-content;will-change:transform;backface-visibility:hidden;animation:kt var(--kd,60s) linear infinite}
-@keyframes kt{from{transform:translate3d(-50%,0,0)}to{transform:translate3d(0,0,0)}}
+.kategoriler{flex:1;min-width:0;overflow:hidden;padding:2px 0;position:relative}
+.kategoriler:not(.sabit)::before{content:"";position:absolute;left:0;top:0;bottom:0;width:34px;z-index:1;pointer-events:none;background:linear-gradient(90deg,var(--krem),transparent)}
+/* Bilgisayarda düğmeler arama kutusunun arkasından geçip devam eder */
+@media (min-width:721px){.kategoriler:not(.sabit){margin-right:0}.arac .ara{position:absolute;right:0;top:50%;transform:translateY(-50%);z-index:2;border-radius:999px;box-shadow:0 0 0 10px var(--krem),0 10px 24px -14px rgba(35,30,28,.35)}}
+.kt{display:flex;width:max-content;will-change:transform}
 .kt.dur{animation-play-state:paused}
-@media (hover:hover) and (pointer:fine){.kategoriler:hover .kt{animation-play-state:paused}}
-.kategoriler.sabit{overflow-x:auto;scrollbar-width:none;-webkit-mask-image:none;mask-image:none}
+.kategoriler.sabit{overflow-x:auto;scrollbar-width:none}
 .kategoriler.sabit::-webkit-scrollbar{display:none}
-.kategoriler.sabit .kt{animation:none;transform:none}
+.kategoriler.sabit .kt{transform:none!important}
 .kat{margin-right:10px;flex:none;height:42px;padding:0 20px;border-radius:999px;border:1px solid rgba(35,30,28,.16);font-family:var(--dugme-f);font-size:var(--dugme-s);font-weight:var(--dugme-w);font-style:var(--dugme-i);letter-spacing:var(--dugme-l);color:var(--dugme-c);background:transparent;transition:.2s;white-space:nowrap}
 .kat:hover{border-color:var(--gul)}
 .kat.aktif{background:var(--murekkep);color:#fff;border-color:var(--murekkep)}
@@ -194,7 +195,33 @@ footer small{font-size:11px;letter-spacing:.24em;color:var(--gri);text-transform
 
 /* Yüzen WhatsApp */
 .wa-yuzen{position:fixed;right:22px;bottom:22px;z-index:40;transition:opacity .2s;height:58px;padding:0 22px 0 18px;border-radius:999px;background:#25D366;color:#fff;display:flex;align-items:center;gap:10px;font-weight:600;font-size:14px;box-shadow:0 14px 30px -10px rgba(18,140,70,.55)}
-.wa-yuzen svg{width:26px;height:26px}
+.wa-yuzen svg{width:26px;height:26px;position:relative;z-index:1}
+.wa-yuzen b{position:relative;z-index:1}
+/* WhatsApp "Sipariş Ver" düğmesi animasyonları (panelden seçilir) */
+.wa-yuzen{--wa-g:rgba(37,211,102,.55)}
+.wa-yuzen[data-anim="nabiz"]{animation:waNabiz 2.2s ease-out infinite}
+@keyframes waNabiz{0%{box-shadow:0 14px 30px -10px rgba(18,140,70,.55),0 0 0 0 var(--wa-g)}70%{box-shadow:0 14px 30px -10px rgba(18,140,70,.55),0 0 0 16px rgba(37,211,102,0)}100%{box-shadow:0 14px 30px -10px rgba(18,140,70,.55),0 0 0 0 rgba(37,211,102,0)}}
+.wa-yuzen[data-anim="nefes"]{animation:waNefes 2.6s ease-in-out infinite}
+@keyframes waNefes{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+.wa-yuzen[data-anim="zipla"]{animation:waZipla 2.8s ease infinite}
+@keyframes waZipla{0%,60%,100%{transform:translateY(0)}20%{transform:translateY(-10px)}30%{transform:translateY(0)}40%{transform:translateY(-5px)}50%{transform:translateY(0)}}
+.wa-yuzen[data-anim="salla"]{animation:waSalla 3s ease-in-out infinite}
+@keyframes waSalla{0%,70%,100%{transform:translateX(0)}74%{transform:translateX(-5px)}78%{transform:translateX(5px)}82%{transform:translateX(-4px)}86%{transform:translateX(4px)}90%{transform:translateX(-2px)}94%{transform:translateX(2px)}}
+.wa-yuzen[data-anim="zil"]{animation:waZil 3s ease-in-out infinite;transform-origin:50% 20%}
+@keyframes waZil{0%,70%,100%{transform:rotate(0)}74%{transform:rotate(-9deg)}80%{transform:rotate(8deg)}86%{transform:rotate(-6deg)}92%{transform:rotate(4deg)}96%{transform:rotate(-2deg)}}
+.wa-yuzen[data-anim="parilti"]{overflow:hidden;position:fixed}
+.wa-yuzen[data-anim="parilti"]::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:waParilti 3.2s ease-in-out infinite}
+@keyframes waParilti{0%,55%{left:-60%}100%{left:130%}}
+.wa-yuzen[data-anim="isik"]{animation:waIsik 2.4s ease-in-out infinite}
+@keyframes waIsik{0%,100%{box-shadow:0 14px 30px -10px rgba(18,140,70,.55),0 0 0 rgba(37,211,102,0)}50%{box-shadow:0 14px 30px -10px rgba(18,140,70,.55),0 0 26px 4px rgba(37,211,102,.75)}}
+.wa-yuzen[data-anim="jole"]{animation:waJole 3s ease infinite}
+@keyframes waJole{0%,60%,100%{transform:scale(1,1)}68%{transform:scale(1.12,.9)}76%{transform:scale(.92,1.08)}84%{transform:scale(1.05,.96)}92%{transform:scale(.98,1.02)}}
+.wa-yuzen[data-anim="suzul"]{animation:waSuzul 3s ease-in-out infinite}
+@keyframes waSuzul{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.wa-yuzen[data-anim="halka"]::before,.wa-yuzen[data-anim="halka"]::after{content:"";position:absolute;inset:0;border-radius:inherit;border:2px solid #25D366;animation:waHalka 2.4s ease-out infinite;pointer-events:none}
+.wa-yuzen[data-anim="halka"]::after{animation-delay:1.2s}
+@keyframes waHalka{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.45);opacity:0}}
+
 
 /* Ürün penceresi */
 .perde{position:fixed;inset:0;background:rgba(35,30,28,.45);z-index:50;opacity:0;pointer-events:none;transition:opacity .3s}
@@ -459,7 +486,7 @@ body:has(.perde.acik) .bildirim.goster{transform:translate(-50%,0)}
   <small lang="en">Made in Turkey</small>
 </footer>
 
-<a class="wa-yuzen" href="#" data-wa aria-label="WhatsApp'tan yazın"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg><b>Sipariş Ver</b></a>
+<a class="wa-yuzen" data-anim="nabiz" href="#" data-wa aria-label="WhatsApp'tan yazın"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg><b>Sipariş Ver</b></a>
 
 <div class="m-perde" id="mPerde"></div>
 <aside class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menü">
@@ -546,8 +573,8 @@ body:has(.perde.acik) .bildirim.goster{transform:translate(-50%,0)}
   </div>
 </div>
 
-<script src="config.js?v=6"></script>
-<script src="tasarim.js?v=6"></script>
+<script src="config.js?v=7"></script>
+<script src="tasarim.js?v=7"></script>
 <script>
 const A = window.AYAR;
 const $ = s => document.querySelector(s);
@@ -625,6 +652,7 @@ function ayarAl(a) {
   $("#baslikH").textContent = Y.baslik; $("#baslikH").hidden = !Y.baslik;
   $("#baslik").hidden = !Y.sus && !Y.baslik;
   document.querySelectorAll(".logo .alt").forEach(e => { e.textContent = Y.alt; e.hidden = !Y.alt; });
+  const wa = $(".wa-yuzen"); if (wa) wa.dataset.anim = AYAR.wa || "nabiz";
   if (!KATS.includes(aktifKat)) aktifKat = "Tümü";
 }
 function yukle(liste) {
@@ -671,19 +699,31 @@ function katAktif() {
   document.querySelectorAll("#kategoriler .kat").forEach(b => b.classList.toggle("aktif", b.dataset.k === aktifKat));
 }
 // Hız ayarı hiç kaydedilmediyse veya eski bir ayar dosyası geldiyse varsayılan 30 px/sn
-function katHizDeger() { const h = Number(AYAR && AYAR.kh); return isFinite(h) && AYAR.kh !== undefined && AYAR.kh !== null && AYAR.kh !== "" ? h : 30; }
+function katHizDeger() { const h = Number(AYAR && AYAR.kh); return isFinite(h) && AYAR.kh !== undefined && AYAR.kh !== null && AYAR.kh !== "" ? h : 45; }
+// Kayma JavaScript ile yapılır: her tarayıcıda ve cihaz ayarından bağımsız olarak akar
+let katYari = 0, katX = 0, katSon = 0;
 function katHiz() {
-  const t = $("#katSerit"), hiz = katHizDeger(); if (!t || !(hiz > 0)) return;
-  const yari = t.scrollWidth / 2;
-  t.style.setProperty("--kd", (yari > 0 ? yari / hiz : 60).toFixed(2) + "s");
+  const t = $("#katSerit"); katYari = t ? t.scrollWidth / 2 : 0;
+  if (katYari > 0) katX = katX % katYari;
 }
+function katAdim(zaman) {
+  const t = $("#katSerit"), hiz = katHizDeger();
+  const dt = katSon ? Math.min(0.1, (zaman - katSon) / 1000) : 0;
+  katSon = zaman;
+  if (t && hiz > 0 && katYari > 0 && !t.classList.contains("dur")) {
+    katX = (katX + hiz * dt) % katYari;
+    t.style.transform = "translate3d(" + (katX - katYari).toFixed(2) + "px,0,0)";
+  }
+  requestAnimationFrame(katAdim);
+}
+requestAnimationFrame(katAdim);
 function katSec(k) {
   aktifKat = KATS.includes(k) ? k : "Tümü";
   katCiz(); ciz();
 }
 // Telefonda dokununca kısa bir süre durur, böylece rahatça seçilir
 let katBekle = 0;
-$("#kategoriler").addEventListener("pointerdown", () => { const t = $("#katSerit"); if (!t) return; clearTimeout(katBekle); t.classList.add("dur"); });
+$("#kategoriler").addEventListener("pointerdown", e => { if (e.pointerType !== "touch") return; const t = $("#katSerit"); if (!t) return; clearTimeout(katBekle); t.classList.add("dur"); });
 const katDevam = () => { clearTimeout(katBekle); katBekle = setTimeout(() => { const t = $("#katSerit"); if (t) t.classList.remove("dur"); }, 2500); };
 ["pointerup", "pointercancel", "pointerleave"].forEach(o => $("#kategoriler").addEventListener(o, katDevam));
 let katGen = innerWidth;

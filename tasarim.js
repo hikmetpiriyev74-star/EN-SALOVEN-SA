@@ -48,6 +48,21 @@
     {k: "dugme",  ad: "Düğmeler ve kategori seçimi",  ornek: "Sepete Ekle", b: [9, 20]}
   ];
 
+  // WhatsApp "Sipariş Ver" düğmesi için animasyonlar
+  const WA_ANIM = [
+    {k: "yok", ad: "Animasyon yok"},
+    {k: "nabiz", ad: "Nabız (dalga yayılır)"},
+    {k: "nefes", ad: "Nefes (büyüyüp küçülür)"},
+    {k: "zipla", ad: "Zıplama"},
+    {k: "salla", ad: "Sallanma (sağa sola)"},
+    {k: "zil", ad: "Zil (hafif döner)"},
+    {k: "parilti", ad: "Parıltı (ışık geçer)"},
+    {k: "isik", ad: "Işıma (parlayıp söner)"},
+    {k: "jole", ad: "Jöle (esner)"},
+    {k: "suzul", ad: "Süzülme (yukarı aşağı)"},
+    {k: "halka", ad: "Çift halka"}
+  ];
+
   // f font, s boyut (px), c renk, w kalınlık, i eğik (1/0), l harf aralığı (em)
   const VARSAYILAN = {
     v: 1,
@@ -55,7 +70,8 @@
     k: null,                    // kategoriler (null = config.js'teki KATEGORILER)
     y: {alt: "HOMEWEAR", serit: "Siparişleriniz için WhatsApp'tan yazın · Türkiye'nin her yerine kargo", sus: "", baslik: ""}, // sayfa yazıları (boş = gösterme)
     h: 45,                      // kayan şerit hızı (px/saniye)
-    kh: 30,                     // kategori düğmelerinin kayma hızı (px/saniye, 0 = durur)
+    kh: 45,                     // kategori düğmelerinin kayma hızı (px/saniye, 0 = durur)
+    wa: "nabiz",                // WhatsApp sipariş düğmesinin animasyonu
     g: 16,                      // kayan şeritte görseller arası boşluk (px)
     r: {zemin: "#F6F1EC", kart: "#FBF8F5", bej: "#EADFD6", vurgu: "#B88A83", etiket: "#D6B1AB", koyu: "#231E1C", soluk: "#7D726D"},
     t: {
@@ -88,6 +104,7 @@
     if (g.y) for (const k in a.y) if (typeof g.y[k] === "string") a.y[k] = g.y[k].trim().slice(0, 140);
     a.h = sayi(g.h, 5, 300, a.h);
     a.kh = sayi(g.kh, 0, 300, a.kh);
+    if (WA_ANIM.some(x => x.k === g.wa)) a.wa = g.wa;
     a.g = sayi(g.g, 0, 60, a.g);
     if (g.r) for (const k in a.r) if (renkMi(g.r[k])) a.r[k] = g.r[k];
     if (g.t) OGELER.forEach(o => {
@@ -110,6 +127,7 @@
     a = birlestir(a);
     const d = VARSAYILAN, o = {v: 1, b: a.b, h: a.h, g: a.g};
     if (a.kh !== d.kh) o.kh = a.kh;
+    if (a.wa !== d.wa) o.wa = a.wa;
     if (a.k) o.k = a.k;
     const y = {}; for (const k in a.y) if (a.y[k] !== d.y[k]) y[k] = a.y[k];
     if (Object.keys(y).length) o.y = y;
@@ -160,5 +178,5 @@
     return a;
   }
 
-  window.TASARIM = {AYAR_KOD, FONTLAR, OGELER, VARSAYILAN, RENK_AD, birlestir, cozumle, paketle, uygula, aile, fontYukle};
+  window.TASARIM = {AYAR_KOD, FONTLAR, OGELER, WA_ANIM, VARSAYILAN, RENK_AD, birlestir, cozumle, paketle, uygula, aile, fontYukle};
 })();

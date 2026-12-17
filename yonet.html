@@ -320,8 +320,8 @@ html.buyuk-harf button,html.buyuk-harf select{text-transform:inherit}
 </div>
 <div class="bildirim" id="bildirim"></div>
 
-<script src="/config.js?v=6"></script>
-<script src="/tasarim.js?v=6"></script>
+<script src="/config.js?v=7"></script>
+<script src="/tasarim.js?v=7"></script>
 <script>
 const A = window.AYAR;
 const $ = s => document.querySelector(s);
@@ -740,7 +740,8 @@ function gorunumCiz() {
     <div class="g-alan"><label>Yazılar</label><select data-g="b"><option value="1" ${a.b ? "selected" : ""}>TÜMÜ BÜYÜK HARF</option><option value="0" ${a.b ? "" : "selected"}>Yazıldığı gibi</option></select></div>
     ${aralik("Kayan görsellerin hızı", "h", a.h, 10, 150, 1, " px/sn")}
     ${aralik("Görseller arası boşluk", "g", a.g, 0, 40, 1, " px")}
-    ${aralik("Kategori düğmelerinin kayma hızı (0 = durur)", "kh", a.kh, 0, 120, 1, " px/sn")}
+    ${aralik("Kategori düğmelerinin kayma hızı (0 = durur)", "kh", a.kh, 0, 150, 1, " px/sn")}
+    <div class="g-alan"><label>WhatsApp "Sipariş Ver" düğmesinin animasyonu</label><select data-g="wa">${T.WA_ANIM.map(x => `<option value="${x.k}" ${x.k === a.wa ? "selected" : ""}>${esc(x.ad)}</option>`).join("")}</select></div>
   </div></div>`;
   h += `<div class="kutu"><h3>Sayfa yazıları</h3><div class="g-izgara" style="grid-template-columns:1fr">
     <div class="g-alan"><label>Logonun altındaki yazı (boş = görünmez)</label><input type="text" data-g="y.alt" value="${esc(a.y.alt)}" maxlength="140" placeholder="ör. HOMEWEAR" style="width:100%;height:40px;border-radius:10px;border:1px solid var(--cizgi);background:#fff;padding:0 10px;font-size:14px"></div>
