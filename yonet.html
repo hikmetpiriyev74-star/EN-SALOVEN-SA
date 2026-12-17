@@ -166,7 +166,7 @@ html.buyuk-harf button,html.buyuk-harf select{text-transform:inherit}
 .kaydet-cubuk .not{margin-right:auto;font-size:12.5px;color:var(--gri)}
 .kaydet-cubuk .not.degisti{color:var(--gul);font-weight:600}
 /* Görünüm */
-.g-izgara{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.g-izgara{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:12px}
 .g-alan label{display:block;font-size:10.5px;letter-spacing:.14em;color:var(--gri);margin-bottom:5px;font-weight:500}
 .g-alan select,.g-alan input[type=number]{width:100%;height:40px;border-radius:10px;border:1px solid var(--cizgi);background:#fff;padding:0 10px;font-size:14px;outline:none;text-transform:none}
 .g-alan input[type=range]{width:100%;accent-color:var(--gul)}
@@ -646,11 +646,11 @@ function katDegisti() {
 }
 function katCiz() {
   $("#katListe").innerHTML = KT.length ? KT.map((x, i) => {
-    const n = x.eski ? katSay(x.eski) : 0, adDegisti = x.eski && x.eski !== x.ad;
+    const n = katSay(x.eski || x.ad), adDegisti = x.eski && x.eski !== x.ad;
     return `<div class="k-satir" data-i="${i}">
       <div class="tasi"><button type="button" class="ikon" data-k="yukari" ${i === 0 ? "disabled" : ""} aria-label="Yukarı">${IKON.yukari}</button></div>
       <div class="ad">${x.duzenle ? `<input type="text" value="${esc(x.ad)}" maxlength="40" data-k="ad">` : esc(x.ad)}
-        <small class="${adDegisti || !x.eski ? "uyari" : ""}">${!x.eski ? "Yeni kategori" : adDegisti ? `Eski adı: ${esc(x.eski)} · ${n} ürün yeni ada taşınacak` : `${n} ürün`}</small></div>
+        <small class="${adDegisti || !x.eski ? "uyari" : ""}">${!x.eski ? `Yeni kategori · ${n} ürün` : adDegisti ? `Eski adı: ${esc(x.eski)} · ${n} ürün yeni ada taşınacak` : `${n} ürün`}</small></div>
       <button type="button" class="ikon" data-k="${x.duzenle ? "tamam" : "duzenle"}" aria-label="${x.duzenle ? "Tamam" : "Adını değiştir"}">${x.duzenle ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 5 5 9-10"/></svg>' : IKON.kalem}</button>
       <button type="button" class="ikon sil" data-k="sil" aria-label="Sil">${IKON.cop}</button>
     </div>`;
