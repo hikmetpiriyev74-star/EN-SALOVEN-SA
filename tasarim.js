@@ -35,7 +35,7 @@
 
   // Ayarlanabilen yazı grupları. b = boyut sınırları (px)
   const OGELER = [
-    {k: "logo",   ad: "Logo yazısı",                  ornek: "ENİSA & LOVENİSA", b: [14, 60]},
+    {k: "logo",   ad: "Logo yazısı",                  ornek: "ENİSA & LOVENİSA", b: [14, 80]},
     {k: "serit",  ad: "Üst duyuru şeridi",            ornek: "Siparişleriniz için WhatsApp'tan yazın", b: [8, 20]},
     {k: "menu",   ad: "Menü yazıları",                ornek: "Koleksiyon · Nasıl Sipariş Verilir", b: [10, 24]},
     {k: "baslik", ad: "Bölüm başlıkları",             ornek: "Ev Giyim & Pijama", b: [18, 80]},
@@ -51,12 +51,13 @@
   const VARSAYILAN = {
     v: 1,
     b: 1,                       // tüm yazılar büyük harf
-    k: null,                    // kategoriler (null = config.js'teki KUMASLAR)
+    k: null,                    // kategoriler (null = config.js'teki KATEGORILER)
+    y: {serit: "Siparişleriniz için WhatsApp'tan yazın · Türkiye'nin her yerine kargo", sus: "", baslik: ""}, // sayfa yazıları (boş = gösterme)
     h: 45,                      // kayan şerit hızı (px/saniye)
     g: 16,                      // kayan şeritte görseller arası boşluk (px)
     r: {zemin: "#F6F1EC", kart: "#FBF8F5", bej: "#EADFD6", vurgu: "#B88A83", etiket: "#D6B1AB", koyu: "#231E1C", soluk: "#7D726D"},
     t: {
-      logo:   {f: "Cormorant Garamond", s: 30, c: "#231E1C", w: 600, i: 0, l: 0.06},
+      logo:   {f: "Cormorant Garamond", s: 42, c: "#231E1C", w: 600, i: 0, l: 0.06},
       serit:  {f: "Montserrat", s: 11.5, c: "#EFE5DE", w: 400, i: 0, l: 0.14},
       menu:   {f: "Montserrat", s: 13, c: "#231E1C", w: 500, i: 0, l: 0.12},
       baslik: {f: "Cormorant Garamond", s: 44, c: "#231E1C", w: 500, i: 0, l: 0.06},
@@ -81,6 +82,7 @@
     if (!g || typeof g !== "object") return a;
     if (g.b === 0 || g.b === 1) a.b = g.b;
     if (Array.isArray(g.k)) a.k = g.k.map(x => String(x || "").trim().toLocaleUpperCase("tr")).filter(Boolean).slice(0, 40);
+    if (g.y) for (const k in a.y) if (typeof g.y[k] === "string") a.y[k] = g.y[k].trim().slice(0, 140);
     a.h = sayi(g.h, 5, 300, a.h);
     a.g = sayi(g.g, 0, 60, a.g);
     if (g.r) for (const k in a.r) if (renkMi(g.r[k])) a.r[k] = g.r[k];
@@ -104,6 +106,8 @@
     a = birlestir(a);
     const d = VARSAYILAN, o = {v: 1, b: a.b, h: a.h, g: a.g};
     if (a.k) o.k = a.k;
+    const y = {}; for (const k in a.y) if (a.y[k] !== d.y[k]) y[k] = a.y[k];
+    if (Object.keys(y).length) o.y = y;
     const r = {}; for (const k in a.r) if (a.r[k] !== d.r[k]) r[k] = a.r[k];
     if (Object.keys(r).length) o.r = r;
     const t = {};

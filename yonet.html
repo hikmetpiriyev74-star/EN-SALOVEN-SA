@@ -246,9 +246,10 @@ html.buyuk-harf button,html.buyuk-harf select{text-transform:inherit}
 
     <div class="bolum" id="s-kategoriler" hidden>
       <h1>Kategoriler</h1>
-      <p class="aciklama">Sitede filtre düğmeleri ve soldaki menüde bu sırayla görünür. Bir ürünün kategorisini ürün formundaki "Kategori" alanından seçersiniz. Bir kategorinin adını değiştirirseniz o kategorideki ürünler de yeni ada taşınır.</p>
+      <p class="aciklama">Sitede soldaki menüde ve filtre düğmelerinde bu sırayla görünür. Bir ürünü kategoriye koymak için Ürünler sekmesinde ürünü düzenleyip "Kategori" alanından seçin. Bir kategorinin adını değiştirirseniz içindeki ürünler de yeni ada taşınır.</p>
+      <div class="kutu" id="katBosKutu" hidden style="border-color:var(--pudra)"></div>
       <div class="kutu"><div id="katListe"></div>
-        <form class="k-ekle" id="katEkleForm"><input id="katYeni" type="text" placeholder="Yeni kategori adı (ör. PELUŞ)" maxlength="40"><button class="btn btn-koyu" type="submit">Ekle</button></form>
+        <form class="k-ekle" id="katEkleForm"><input id="katYeni" type="text" placeholder="Yeni kategori adı (ör. VİSKON ANNE KAPRİ)" maxlength="40"><button class="btn btn-koyu" type="submit">Ekle</button></form>
       </div>
       <div class="kaydet-cubuk"><span class="not" id="katNot"></span><button class="btn btn-cizgi" id="katGeri" type="button">Değişiklikleri geri al</button><button class="btn btn-koyu" id="katKaydet" type="button">Kaydet</button></div>
     </div>
@@ -284,9 +285,9 @@ html.buyuk-harf button,html.buyuk-harf select{text-transform:inherit}
   <div class="alan"><label for="fAd">Ürün adı <em>*</em></label><input type="text" id="fAd" placeholder="ör. Ayıcık Desenli Süet Takım" maxlength="120"></div>
   <div class="ikili">
     <div class="alan"><label for="fMarka">Marka</label><select id="fMarka"></select></div>
-    <div class="alan"><label for="fKumas">Kategori (kumaş)</label><select id="fKumas"></select><div class="ipucu">Liste "Kategoriler" sekmesinden yönetilir.</div></div>
+    <div class="alan"><label for="fKumas">Kumaş</label><input type="text" id="fKumas" list="kumaslar" placeholder="ör. SÜPREM" maxlength="40"><div class="ipucu">Kartta kodun yanında görünür.</div></div>
   </div>
-  <div class="alan"><label for="fKategori">Ürün türü</label><input type="text" id="fKategori" list="kategoriler" placeholder="ör. Pijama Takımı" maxlength="60"></div>
+  <div class="alan"><label for="fKategori">Kategori</label><select id="fKategori"></select><div class="ipucu">Liste "Kategoriler" sekmesinden yönetilir.</div></div>
   <div class="alan">
     <div class="lbl">Bedenler</div>
     <div class="cipler" id="bedenler"></div>
@@ -309,7 +310,7 @@ html.buyuk-harf button,html.buyuk-harf select{text-transform:inherit}
     <button type="submit" class="btn btn-koyu" id="kaydetBtn">Kaydet</button>
   </div>
 </form>
-<datalist id="kategoriler"></datalist>
+<datalist id="kumaslar"></datalist>
 
 <div class="perde" id="onayPerde" hidden></div>
 <div class="onay" id="onay" hidden>
@@ -337,8 +338,8 @@ const IKON = {
 };
 const BEDEN_HAZIR = ["S", "S-M", "M", "L", "L-XL", "XL", "XXL", "3XL", "4XL", "Standart"];
 const kumasAnahtar = k => String(k || "").trim().toLocaleUpperCase("tr");
-const kategoriler = () => [...new Set((AYAR.k || A.KUMASLAR || []).map(kumasAnahtar).filter(Boolean))];
-const KATEGORI_HAZIR = ["Pijama Takımı", "Sabahlık", "Ev Elbisesi", "Şortlu Takım", "Kapri Takım", "Lohusa", "Gecelik"];
+const kategoriler = () => [...new Set((AYAR.k || A.KATEGORILER || []).map(kumasAnahtar).filter(Boolean))];
+const kategorisiz = u => !kategoriler().includes(kumasAnahtar(u.kategori));
 const DURUM_AD = {satista: "Satışta", tukendi: "Tükendi", gizli: "Gizli"};
 
 const depo = {
@@ -402,11 +403,12 @@ async function listeAl() {
   catch (h) { $("#liste").innerHTML = `<div class="bos"><b>Ürünler alınamadı</b>${esc(h.message)}</div>`; }
 }
 function ciz() {
-  const say = d => URUNLER.filter(u => d === "hepsi" || u.durum === d).length;
-  $("#filtre").innerHTML = [["hepsi", "Tümü"], ["satista", "Satışta"], ["tukendi", "Tükendi"], ["gizli", "Gizli"]]
+  const uyar = (u, d) => d === "hepsi" || (d === "kategorisiz" ? kategorisiz(u) : u.durum === d);
+  const say = d => URUNLER.filter(u => uyar(u, d)).length;
+  $("#filtre").innerHTML = [["hepsi", "Tümü"], ["satista", "Satışta"], ["tukendi", "Tükendi"], ["gizli", "Gizli"], ["kategorisiz", "Kategorisiz"]]
     .map(([k, ad]) => `<button class="${filtre === k ? "aktif" : ""}" data-f="${k}">${ad}<b>${say(k)}</b></button>`).join("");
   const q = $("#ara").value.trim().toLocaleLowerCase("tr");
-  const liste = URUNLER.filter(u => (filtre === "hepsi" || u.durum === filtre) && (!q || (u.kod + " " + u.ad).toLocaleLowerCase("tr").includes(q)));
+  const liste = URUNLER.filter(u => uyar(u, filtre) && (!q || (u.kod + " " + u.ad).toLocaleLowerCase("tr").includes(q)));
   const siralanabilir = filtre === "hepsi" && !q;
   if (!URUNLER.length) { $("#liste").innerHTML = `<div class="bos"><b>Henüz ürün yok</b>Sağ alttaki "Yeni Ürün" düğmesiyle ilk ürünü ekleyin.</div>`; return; }
   if (!liste.length) { $("#liste").innerHTML = `<div class="bos">Bu filtrede ürün yok.</div>`; return; }
@@ -483,16 +485,16 @@ function formAc(u) {
   F.yukleniyor = 0;
   $("#formBaslik").textContent = u ? "Ürünü Düzenle" : "Yeni Ürün";
   $("#fKod").value = F.kod || ""; $("#fAd").value = F.ad || ""; $("#fFiyat").value = F.fiyat || "";
-  $("#fKategori").value = F.kategori || ""; $("#fAciklama").value = F.aciklama || "";
-  const kats = kategoriler(), mevcut = kumasAnahtar(F.kumas);
-  $("#fKumas").innerHTML = `<option value="">— Kategorisiz (sadece "Tümü"de görünür) —</option>` +
+  $("#fKumas").value = F.kumas || ""; $("#fAciklama").value = F.aciklama || "";
+  const kats = kategoriler(), mevcut = kumasAnahtar(F.kategori);
+  $("#fKategori").innerHTML = `<option value="">— Kategori seçin (seçmezseniz sadece "Tümü"de görünür) —</option>` +
     kats.map(k => `<option value="${esc(k)}" ${k === mevcut ? "selected" : ""}>${esc(k)}</option>`).join("") +
     (mevcut && !kats.includes(mevcut) ? `<option value="${esc(mevcut)}" selected>${esc(mevcut)} (kategori listesinde yok)</option>` : "");
   const markalar = [...new Set([...MARKALAR, F.marka].filter(Boolean))];
   $("#fMarka").innerHTML = markalar.map(m => `<option ${m === F.marka ? "selected" : ""}>${esc(m)}</option>`).join("");
   $("#fYeni").checked = !!F.yeni;
   const tum = (dizi, alan) => [...new Set([...dizi, ...URUNLER.map(x => x[alan]).filter(Boolean)])];
-  $("#kategoriler").innerHTML = tum(KATEGORI_HAZIR, "kategori").map(k => `<option value="${esc(k)}">`).join("");
+  $("#kumaslar").innerHTML = tum([...(A.KUMASLAR || [])], "kumas").map(k => `<option value="${esc(k)}">`).join("");
   $("#formHata").textContent = "";
   fotoCiz(); bedenCiz(); durumCiz();
   $("#form").hidden = $("#perde").hidden = false; $("#form").scrollTop = 0;
@@ -591,7 +593,7 @@ $("#form").addEventListener("submit", async e => {
   if (F.yukleniyor > 0) return hata("Fotoğraflar yükleniyor, lütfen bekleyin.");
   const urun = {
     id: F.id, kod: $("#fKod").value.trim(), ad: $("#fAd").value.trim(), fiyat: $("#fFiyat").value.trim(),
-    marka: $("#fMarka").value, kumas: $("#fKumas").value.trim().toLocaleUpperCase("tr"), kategori: $("#fKategori").value.trim(),
+    marka: $("#fMarka").value, kumas: $("#fKumas").value.trim().toLocaleUpperCase("tr"), kategori: $("#fKategori").value,
     aciklama: $("#fAciklama").value.trim(), bedenler: F.bedenler, fotolar: F.fotolar.filter(f => !f.startsWith("yukleniyor:")),
     durum: F.durum, yeni: $("#fYeni").checked
   };
@@ -618,6 +620,7 @@ $("#sekmeler").addEventListener("click", e => {
   document.querySelectorAll(".bolum").forEach(x => x.hidden = x.id !== "s-" + sekme);
   $("#yeniBtn").hidden = sekme !== "urunler";
   if (sekme === "gorunum") onizBaslat();
+  if (sekme === "kategoriler") katCiz();
   scrollTo(0, 0);
 });
 addEventListener("beforeunload", e => { if (katDegisti() || gDegisti()) { e.preventDefault(); e.returnValue = ""; } });
@@ -639,7 +642,7 @@ async function ayarKaydet(yeni) {
 /* ---------- Kategoriler ---------- */
 let KT = []; // taslak: [{ad, eski}]
 function katBaslat() { KT = kategoriler().map(ad => ({ad, eski: ad})); katCiz(); }
-const katSay = ad => URUNLER.filter(u => kumasAnahtar(u.kumas) === ad).length;
+const katSay = ad => URUNLER.filter(u => kumasAnahtar(u.kategori) === ad).length;
 function katDegisti() {
   const k = kategoriler();
   return KT.length !== k.length || KT.some((x, i) => x.ad !== k[i] || x.eski !== x.ad);
@@ -655,6 +658,9 @@ function katCiz() {
       <button type="button" class="ikon sil" data-k="sil" aria-label="Sil">${IKON.cop}</button>
     </div>`;
   }).join("") : `<div class="bos" style="padding:26px">Henüz kategori yok. Aşağıdan ekleyin.</div>`;
+  const bos = URUNLER.filter(kategorisiz);
+  $("#katBosKutu").hidden = !bos.length;
+  $("#katBosKutu").innerHTML = bos.length ? `<b>${bos.length} ürün henüz bir kategoride değil.</b> Sitede sadece "Tümü"de görünürler: ${bos.map(u => esc(u.kod)).join(", ")}. Ürünler sekmesinde "Kategorisiz" filtresiyle bulup düzenleyerek kategorilerini seçebilirsiniz.` : "";
   const d = katDegisti();
   $("#katNot").textContent = d ? "Kaydedilmemiş değişiklik var" : (AYAR_SATIRI && AYAR.k ? "Kayıtlı" : "Varsayılan liste");
   $("#katNot").classList.toggle("degisti", d);
@@ -704,10 +710,10 @@ $("#katKaydet").onclick = async () => {
     // Adı değişen kategorilerdeki ürünleri yeni ada taşı
     let tamam = 0, hatali = [];
     for (const x of tasinacak) {
-      for (const u of URUNLER.filter(u => kumasAnahtar(u.kumas) === x.eski)) {
+      for (const u of URUNLER.filter(u => kumasAnahtar(u.kategori) === x.eski)) {
         b.textContent = `Ürünler taşınıyor (${++tamam})…`;
         try {
-          const v = await api("kaydet", {urun: Object.assign({}, u, {kumas: x.ad})});
+          const v = await api("kaydet", {urun: Object.assign({}, u, {kategori: x.ad})});
           const j = URUNLER.findIndex(y => y.id === v.urun.id); if (j >= 0) URUNLER[j] = v.urun;
         } catch (h) { hatali.push(u.kod); }
       }
@@ -734,6 +740,11 @@ function gorunumCiz() {
     <div class="g-alan"><label>Yazılar</label><select data-g="b"><option value="1" ${a.b ? "selected" : ""}>TÜMÜ BÜYÜK HARF</option><option value="0" ${a.b ? "" : "selected"}>Yazıldığı gibi</option></select></div>
     ${aralik("Kayan görsellerin hızı", "h", a.h, 10, 150, 1, " px/sn")}
     ${aralik("Görseller arası boşluk", "g", a.g, 0, 40, 1, " px")}
+  </div></div>`;
+  h += `<div class="kutu"><h3>Sayfa yazıları</h3><div class="g-izgara" style="grid-template-columns:1fr">
+    <div class="g-alan"><label>Üst duyuru şeridi (boş bırakırsanız şerit gizlenir)</label><input type="text" data-g="y.serit" value="${esc(a.y.serit)}" maxlength="140" style="width:100%;height:40px;border-radius:10px;border:1px solid var(--cizgi);background:#fff;padding:0 10px;font-size:14px"></div>
+    <div class="g-alan"><label>Ürünlerin üstündeki küçük yazı (boş = görünmez)</label><input type="text" data-g="y.sus" value="${esc(a.y.sus)}" maxlength="140" placeholder="ör. Koleksiyon" style="width:100%;height:40px;border-radius:10px;border:1px solid var(--cizgi);background:#fff;padding:0 10px;font-size:14px"></div>
+    <div class="g-alan"><label>Ürünlerin üstündeki büyük başlık (boş = görünmez)</label><input type="text" data-g="y.baslik" value="${esc(a.y.baslik)}" maxlength="140" placeholder="ör. Ev Giyim & Pijama" style="width:100%;height:40px;border-radius:10px;border:1px solid var(--cizgi);background:#fff;padding:0 10px;font-size:14px"></div>
   </div></div>`;
   h += `<div class="kutu"><h3>Renkler</h3><div class="g-izgara">${Object.keys(a.r).map(k => renkAlan(T.RENK_AD[k], "r." + k, a.r[k])).join("")}</div></div>`;
   h += T.OGELER.map(o => {

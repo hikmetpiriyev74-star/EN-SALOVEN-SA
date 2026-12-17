@@ -18,9 +18,18 @@ window.AYAR = {
   // Markalar (panelde seçim listesi olarak çıkar)
   MARKALAR: ["Lovenisa", "Enisa"],
 
-  // Kumaş kategorileri: artık yönetim panelindeki "Kategoriler" sekmesinden yönetilir.
+  // Kategoriler: yönetim panelindeki "Kategoriler" sekmesinden yönetilir (ürünün "Kategori" alanına göre).
   // Panelde hiç kayıt yapılmadıysa bu liste kullanılır.
-  KUMASLAR: ["SÜPREM", "MİLAN", "KADİFE", "VİSKON", "İNTERLOK", "SÜPREM KISA KOL", "SÜPREM KAPRİ"]
+  KATEGORILER: [
+    "SÜPREM GENÇ KAPRİ TAKIM", "SÜPREM GENÇ KISAKOL TAKIM", "SÜPREM GENÇ UZUNKOL TAKIM", "SÜPREM GENÇ KISAKOL ŞORTLU TAKIM",
+    "SÜPREM ANNE KAPRİ TAKIM", "SÜPREM ANNE KISAKOL TAKIM", "SÜPREM ANNE UZUNKOL TAKIM", "SÜPREM ANNE UZUNKOL DÜĞMELİ TAKIM",
+    "VİSKON ANNE UZUNKOL", "VİSKON ANNE KISAKOL", "VİSKON ANNE KAPRİ", "VİSKON ANNE BOYDAN GECELİK",
+    "VİSKON ŞORTLU TAKIM", "VİSKON GENÇ KISAKOL TAKIM", "VİSKON FIRFIRLI ASKILI TAKIM", "RİNG VİSKON ŞORTLU TAKIM",
+    "PİJABOX PENYE ERKEK KISAKOL TAKIM", "MİLAN DÜĞMELİ KISAKOL TAKIM", "LOVENİSA DOKUMA DÜĞMELİ ŞORTLU TAKIM"
+  ],
+
+  // Kumaş önerileri (ürün formunda yazarken çıkar; kartta "KOD 3545 · MİLAN" gibi görünür)
+  KUMASLAR: ["SÜPREM", "MİLAN", "KADİFE", "VİSKON", "İNTERLOK", "PENYE", "DOKUMA", "SÜET", "PELUŞ"]
 };
 
 // Fotoğraf adresi: Drive dosya kimliği ya da doğrudan bir https adresi

@@ -107,7 +107,7 @@ body:has(.m-perde.acik) .wa-yuzen{opacity:0;pointer-events:none}
 .m-bas .p-kapat{position:static;margin-left:auto;flex:none;border:1px solid rgba(35,30,28,.12)}
 .m-ic{flex:1;overflow:auto;padding:10px 0 20px;overscroll-behavior:contain}
 .m-grup{padding:14px 24px 6px;font-family:var(--kucuk-f);font-size:var(--kucuk-s);font-weight:var(--kucuk-w);letter-spacing:var(--kucuk-l);color:var(--gri)}
-.m-oge{display:flex;align-items:center;gap:12px;width:100%;min-height:50px;padding:0 24px;text-align:left;font-family:var(--menu-f);font-size:var(--menu-s);font-weight:var(--menu-w);font-style:var(--menu-i);letter-spacing:var(--menu-l);color:var(--menu-c);transition:background .2s}
+.m-oge{display:flex;align-items:center;gap:12px;width:100%;min-height:50px;padding:8px 24px;line-height:1.3;text-align:left;font-family:var(--menu-f);font-size:var(--menu-s);font-weight:var(--menu-w);font-style:var(--menu-i);letter-spacing:var(--menu-l);color:var(--menu-c);transition:background .2s}
 .m-oge:hover{background:var(--bej)}
 .m-oge.aktif{color:var(--gul)}
 .m-oge.aktif::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--gul);margin-left:-13px;margin-right:2px}
@@ -343,7 +343,7 @@ body:has(.perde.acik) .bildirim.goster{transform:translate(-50%,0)}
   .logo{white-space:nowrap}
   .ust-sol a.metin,.ust-sag a.metin{display:none}
   #mobilAra{display:grid!important}
-  .logo .ad{font-size:calc(var(--logo-s) * .6)}
+  .logo .ad{font-size:min(calc(var(--logo-s) * .7), calc((100vw - 214px) / 10.4))}
   footer .logo .ad{font-size:calc(var(--logo-s) * .73)}
   .logo .alt{font-size:8px;margin-top:4px}
   .vitrin{padding:18px 0 26px}
@@ -398,7 +398,7 @@ body:has(.perde.acik) .bildirim.goster{transform:translate(-50%,0)}
 <body>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><radialGradient id="igRenk" cx="30%" cy="107%" r="150%"><stop offset="0" stop-color="#fdf497"/><stop offset=".05" stop-color="#fdf497"/><stop offset=".45" stop-color="#fd5949"/><stop offset=".6" stop-color="#d6249f"/><stop offset=".9" stop-color="#285AEB"/></radialGradient></defs></svg>
-<div class="serit">Siparişleriniz için <b>WhatsApp</b>'tan yazın · Türkiye'nin her yerine kargo</div>
+<div class="serit" id="serit">Siparişleriniz için <b>WhatsApp</b>'tan yazın · Türkiye'nin her yerine kargo</div>
 
 <header>
   <div class="kap ust">
@@ -423,7 +423,7 @@ body:has(.perde.acik) .bildirim.goster{transform:translate(-50%,0)}
 </section>
 
 <section id="koleksiyon" class="kap">
-  <div class="baslik"><span class="sus">Koleksiyon</span><h2>Ev Giyim &amp; Pijama</h2></div>
+  <div class="baslik" id="baslik" hidden><span class="sus" id="baslikSus"></span><h2 id="baslikH"></h2></div>
   <div class="arac">
     <div class="kategoriler" id="kategoriler"></div>
     <label class="ara"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="ara" type="search" placeholder="Kod veya ürün ara (ör. 3693)"></label>
@@ -589,7 +589,7 @@ const ORNEK = [
 ];
 
 let URUNLER = [], aktifKat = "Tümü";
-// Kategoriler kumaşa göre: panelde yönetilen liste (yoksa config.js'teki KUMASLAR), aynı sırayla. Listede olmayan kumaştaki ürünler sadece "Tümü"de görünür.
+// Kategoriler ürünün "kategori" alanına göre: panelde yönetilen liste (yoksa config.js'teki KATEGORILER), aynı sırayla. Listede olmayan kumaştaki ürünler sadece "Tümü"de görünür.
 const kumasAnahtar = k => String(k || "").trim().toLocaleUpperCase("tr");
 const kumasAd = k => { k = String(k || "").trim().toLocaleLowerCase("tr"); return k.charAt(0).toLocaleUpperCase("tr") + k.slice(1); };
 const ONBELLEK = "enisa_urunler_v1";
@@ -605,7 +605,14 @@ let KATS = ["Tümü"];
 let ONIZ = null; // yönetim panelindeki önizlemeden gelen, henüz kaydedilmemiş ayar
 function ayarAl(a) {
   AYAR = T.uygula(a);
-  KATS = ["Tümü", ...new Set((AYAR.k || A.KUMASLAR || []).map(kumasAnahtar).filter(Boolean))];
+  KATS = ["Tümü", ...new Set((AYAR.k || A.KATEGORILER || []).map(kumasAnahtar).filter(Boolean))];
+  // Sayfa yazıları (boşsa o yazı gizlenir)
+  const Y = AYAR.y;
+  $("#serit").hidden = !Y.serit;
+  $("#serit").innerHTML = esc(Y.serit).replace(/WhatsApp/g, "<b>WhatsApp</b>");
+  $("#baslikSus").textContent = Y.sus; $("#baslikSus").hidden = !Y.sus;
+  $("#baslikH").textContent = Y.baslik; $("#baslikH").hidden = !Y.baslik;
+  $("#baslik").hidden = !Y.sus && !Y.baslik;
   if (!KATS.includes(aktifKat)) aktifKat = "Tümü";
 }
 function yukle(liste) {
@@ -623,9 +630,9 @@ function yukle(liste) {
 
 // Kategori düğmeleri (sayfada ve soldaki menüde)
 function katCiz() {
-  const say = k => k === "Tümü" ? URUNLER.length : URUNLER.filter(u => kumasAnahtar(u.kumas) === k).length;
-  $("#kategoriler").innerHTML = KATS.length > 1 ? KATS.map(k => `<button class="kat${k === aktifKat ? " aktif" : ""}" data-k="${esc(k)}">${esc(k === "Tümü" ? k : kumasAd(k))}</button>`).join("") : "";
-  $("#mKategoriler").innerHTML = KATS.map(k => `<button class="m-oge${k === aktifKat ? " aktif" : ""}" type="button" data-mk="${esc(k)}">${esc(k === "Tümü" ? "Tüm Ürünler" : kumasAd(k))}<small>${say(k)}</small></button>`).join("");
+  const say = k => k === "Tümü" ? URUNLER.length : URUNLER.filter(u => kumasAnahtar(u.kategori) === k).length;
+  $("#kategoriler").innerHTML = KATS.length > 1 ? KATS.map(k => `<button class="kat${k === aktifKat ? " aktif" : ""}" data-k="${esc(k)}">${esc(k)}</button>`).join("") : "";
+  $("#mKategoriler").innerHTML = KATS.map(k => `<button class="m-oge${k === aktifKat ? " aktif" : ""}" type="button" data-mk="${esc(k)}">${esc(k === "Tümü" ? "Tüm Ürünler" : k)}<small>${say(k)}</small></button>`).join("");
 }
 function katSec(k) {
   aktifKat = KATS.includes(k) ? k : "Tümü";
@@ -707,7 +714,7 @@ $("#menu").addEventListener("click", e => {
 
 function ciz() {
   const q = $("#ara").value.trim().toLocaleLowerCase("tr");
-  const liste = URUNLER.filter(u => (aktifKat === "Tümü" || kumasAnahtar(u.kumas) === aktifKat) &&
+  const liste = URUNLER.filter(u => (aktifKat === "Tümü" || kumasAnahtar(u.kategori) === aktifKat) &&
     (!q || [u.kod, u.ad, u.kumas, u.marka, u.kategori].join(" ").toLocaleLowerCase("tr").includes(q)));
   $("#izgara").innerHTML = liste.length ? liste.map(u => {
     const tk = u.durum === "tukendi";
