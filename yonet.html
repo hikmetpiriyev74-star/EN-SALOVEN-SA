@@ -740,6 +740,7 @@ function gorunumCiz() {
     <div class="g-alan"><label>Yazılar</label><select data-g="b"><option value="1" ${a.b ? "selected" : ""}>TÜMÜ BÜYÜK HARF</option><option value="0" ${a.b ? "" : "selected"}>Yazıldığı gibi</option></select></div>
     ${aralik("Kayan görsellerin hızı", "h", a.h, 10, 150, 1, " px/sn")}
     ${aralik("Görseller arası boşluk", "g", a.g, 0, 40, 1, " px")}
+    ${aralik("Kategori düğmelerinin kayma hızı (0 = durur)", "kh", a.kh, 0, 120, 1, " px/sn")}
   </div></div>`;
   h += `<div class="kutu"><h3>Sayfa yazıları</h3><div class="g-izgara" style="grid-template-columns:1fr">
     <div class="g-alan"><label>Üst duyuru şeridi (boş bırakırsanız şerit gizlenir)</label><input type="text" data-g="y.serit" value="${esc(a.y.serit)}" maxlength="140" style="width:100%;height:40px;border-radius:10px;border:1px solid var(--cizgi);background:#fff;padding:0 10px;font-size:14px"></div>

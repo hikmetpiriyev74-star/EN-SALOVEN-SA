@@ -54,6 +54,7 @@
     k: null,                    // kategoriler (null = config.js'teki KATEGORILER)
     y: {serit: "Siparişleriniz için WhatsApp'tan yazın · Türkiye'nin her yerine kargo", sus: "", baslik: ""}, // sayfa yazıları (boş = gösterme)
     h: 45,                      // kayan şerit hızı (px/saniye)
+    kh: 30,                     // kategori düğmelerinin kayma hızı (px/saniye, 0 = durur)
     g: 16,                      // kayan şeritte görseller arası boşluk (px)
     r: {zemin: "#F6F1EC", kart: "#FBF8F5", bej: "#EADFD6", vurgu: "#B88A83", etiket: "#D6B1AB", koyu: "#231E1C", soluk: "#7D726D"},
     t: {
@@ -84,6 +85,7 @@
     if (Array.isArray(g.k)) a.k = g.k.map(x => String(x || "").trim().toLocaleUpperCase("tr")).filter(Boolean).slice(0, 40);
     if (g.y) for (const k in a.y) if (typeof g.y[k] === "string") a.y[k] = g.y[k].trim().slice(0, 140);
     a.h = sayi(g.h, 5, 300, a.h);
+    a.kh = sayi(g.kh, 0, 300, a.kh);
     a.g = sayi(g.g, 0, 60, a.g);
     if (g.r) for (const k in a.r) if (renkMi(g.r[k])) a.r[k] = g.r[k];
     if (g.t) OGELER.forEach(o => {
@@ -105,6 +107,7 @@
   function paketle(a) {
     a = birlestir(a);
     const d = VARSAYILAN, o = {v: 1, b: a.b, h: a.h, g: a.g};
+    if (a.kh !== d.kh) o.kh = a.kh;
     if (a.k) o.k = a.k;
     const y = {}; for (const k in a.y) if (a.y[k] !== d.y[k]) y[k] = a.y[k];
     if (Object.keys(y).length) o.y = y;
