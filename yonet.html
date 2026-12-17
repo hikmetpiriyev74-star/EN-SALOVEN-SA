@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="tr" class="buyuk-harf">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -140,6 +140,51 @@ main{max-width:1100px;margin:0 auto;padding:22px 20px 120px}
 .donen{width:20px;height:20px;border-radius:50%;border:2px solid var(--pudra);border-top-color:transparent;animation:don .8s linear infinite}
 @keyframes don{to{transform:rotate(360deg)}}
 
+/* Büyük harf (sitedeki ayarla aynı); yazı kutuları yazıldığı gibi kalır */
+html.buyuk-harf body{text-transform:uppercase}
+html.buyuk-harf button,html.buyuk-harf select{text-transform:inherit}
+
+/* Sekmeler */
+.sekmeler{display:flex;gap:6px;background:var(--fildisi);border:1px solid var(--cizgi);border-radius:16px;padding:5px;margin-bottom:20px;width:max-content;max-width:100%;overflow-x:auto}
+.sekmeler button{height:40px;padding:0 18px;border-radius:12px;font-size:13px;font-weight:500;white-space:nowrap;color:var(--gri)}
+.sekmeler button.aktif{background:var(--murekkep);color:#fff}
+.bolum h1{font-family:var(--serif);font-size:32px;font-weight:600;margin-bottom:4px}
+.bolum>.aciklama{color:var(--gri);font-size:13px;margin-bottom:18px;max-width:640px}
+.kutu{background:var(--fildisi);border-radius:18px;padding:18px;margin-bottom:14px;border:1px solid var(--cizgi)}
+.kutu h3{font-size:12px;letter-spacing:.16em;font-weight:600;margin-bottom:12px;color:var(--murekkep)}
+/* Kategoriler */
+.k-satir{display:grid;grid-template-columns:auto 1fr auto auto;gap:10px;align-items:center;padding:10px 4px;border-bottom:1px solid var(--cizgi)}
+.k-satir:last-child{border-bottom:0}
+.k-satir .ad{font-weight:600;font-size:14.5px;letter-spacing:.04em}
+.k-satir .ad small{display:block;font-weight:400;font-size:11.5px;color:var(--gri);letter-spacing:0;margin-top:2px}
+.k-satir .ad small.uyari{color:var(--gul)}
+.k-satir input{width:100%;height:40px;border-radius:10px;border:1px solid var(--gul);padding:0 12px;font-size:15px;outline:none;text-transform:uppercase}
+.k-ekle{display:flex;gap:8px;margin-top:12px}
+.k-ekle input{flex:1;height:44px;border-radius:12px;border:1px solid var(--cizgi);background:#fff;padding:0 14px;font-size:15px;outline:none;text-transform:uppercase}
+.k-ekle input:focus{border-color:var(--gul)}
+.kaydet-cubuk{position:sticky;bottom:0;z-index:12;display:flex;gap:10px;align-items:center;justify-content:flex-end;flex-wrap:wrap;padding:14px 0 calc(14px + env(safe-area-inset-bottom));background:linear-gradient(rgba(246,241,236,0),var(--krem) 14px)}
+.kaydet-cubuk .not{margin-right:auto;font-size:12.5px;color:var(--gri)}
+.kaydet-cubuk .not.degisti{color:var(--gul);font-weight:600}
+/* Görünüm */
+.g-izgara{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:12px}
+.g-alan label{display:block;font-size:10.5px;letter-spacing:.14em;color:var(--gri);margin-bottom:5px;font-weight:500}
+.g-alan select,.g-alan input[type=number]{width:100%;height:40px;border-radius:10px;border:1px solid var(--cizgi);background:#fff;padding:0 10px;font-size:14px;outline:none;text-transform:none}
+.g-alan input[type=range]{width:100%;accent-color:var(--gul)}
+.g-alan .renk{display:flex;align-items:center;gap:8px;height:40px;border-radius:10px;border:1px solid var(--cizgi);background:#fff;padding:0 6px 0 4px}
+.g-alan .renk input[type=color]{width:34px;height:30px;border:0;background:none;padding:0;cursor:pointer}
+.g-alan .renk input[type=text]{flex:1;min-width:0;border:0;outline:none;font-size:13px;font-family:monospace;text-transform:uppercase;background:none}
+.g-alan .deger{float:right;color:var(--murekkep);letter-spacing:0}
+.ornek{background:#fff;border-radius:12px;padding:16px;margin-bottom:14px;border:1px dashed var(--pudra);overflow:hidden;white-space:nowrap;text-overflow:ellipsis;line-height:1.25}
+.ornek.koyu{background:var(--murekkep)}
+.onizleme{background:var(--fildisi);border-radius:18px;border:1px solid var(--cizgi);padding:12px;margin-bottom:14px}
+.onizleme .ust-bar{display:flex;gap:8px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
+.onizleme .ust-bar b{font-size:12px;letter-spacing:.14em;margin-right:auto}
+.onizleme .ust-bar button{height:34px;padding:0 12px;border-radius:10px;border:1px solid var(--cizgi);background:#fff;font-size:12px}
+.onizleme .ust-bar button.secili{background:var(--murekkep);color:#fff;border-color:var(--murekkep)}
+.onizleme .cerceve{display:flex;justify-content:center;background:#e9e1da;border-radius:12px;overflow:hidden}
+.onizleme iframe{width:100%;height:620px;border:0;background:#fff;transition:width .3s}
+.onizleme.tel iframe{width:390px;max-width:100%}
+
 @media (max-width:700px){
   .ust-ic{padding:10px 14px}
   .ust .etiket{display:none}
@@ -186,10 +231,35 @@ main{max-width:1100px;margin:0 auto;padding:22px 20px 120px}
     <button class="kucuk" id="cikis">Çıkış</button>
   </div></div>
   <main>
-    <div class="ozet"><h1>Ürünler</h1></div>
-    <div class="filtre" id="filtre"></div>
-    <input class="ara" id="ara" type="search" placeholder="Kod veya ürün adı ara">
-    <div class="liste" id="liste"><div class="yukleme"><span class="donen"></span> Ürünler yükleniyor…</div></div>
+    <div class="sekmeler" id="sekmeler">
+      <button class="aktif" data-s="urunler">Ürünler</button>
+      <button data-s="kategoriler">Kategoriler</button>
+      <button data-s="gorunum">Yazı ve Görünüm</button>
+    </div>
+
+    <div class="bolum" id="s-urunler">
+      <div class="ozet"><h1>Ürünler</h1></div>
+      <div class="filtre" id="filtre"></div>
+      <input class="ara" id="ara" type="search" placeholder="Kod veya ürün adı ara">
+      <div class="liste" id="liste"><div class="yukleme"><span class="donen"></span> Ürünler yükleniyor…</div></div>
+    </div>
+
+    <div class="bolum" id="s-kategoriler" hidden>
+      <h1>Kategoriler</h1>
+      <p class="aciklama">Sitede filtre düğmeleri ve soldaki menüde bu sırayla görünür. Bir ürünün kategorisini ürün formundaki "Kategori" alanından seçersiniz. Bir kategorinin adını değiştirirseniz o kategorideki ürünler de yeni ada taşınır.</p>
+      <div class="kutu"><div id="katListe"></div>
+        <form class="k-ekle" id="katEkleForm"><input id="katYeni" type="text" placeholder="Yeni kategori adı (ör. PELUŞ)" maxlength="40"><button class="btn btn-koyu" type="submit">Ekle</button></form>
+      </div>
+      <div class="kaydet-cubuk"><span class="not" id="katNot"></span><button class="btn btn-cizgi" id="katGeri" type="button">Değişiklikleri geri al</button><button class="btn btn-koyu" id="katKaydet" type="button">Kaydet</button></div>
+    </div>
+
+    <div class="bolum" id="s-gorunum" hidden>
+      <h1>Yazı ve Görünüm</h1>
+      <p class="aciklama">Sitedeki yazıların yazı tipini, boyutunu, rengini ve stilini buradan değiştirirsiniz. Değişiklikleri aşağıdaki önizlemede hemen görürsünüz; sitede görünmesi için Kaydet'e basın. Boyutlar bilgisayar ekranı içindir, telefonda site bunları orantılı olarak küçültür.</p>
+      <div class="onizleme" id="onizleme"><div class="ust-bar"><b>Önizleme</b><button type="button" data-o="pc" class="secili">Bilgisayar</button><button type="button" data-o="tel">Telefon</button><button type="button" id="onizYenile">Yenile</button></div><div class="cerceve"><iframe id="onizCerceve" title="Site önizlemesi" loading="lazy"></iframe></div></div>
+      <div id="gorunumAlanlar"></div>
+      <div class="kaydet-cubuk"><span class="not" id="gNot"></span><button class="btn btn-cizgi" id="gVarsayilan" type="button">Varsayılana dön</button><button class="btn btn-cizgi" id="gGeri" type="button">Geri al</button><button class="btn btn-koyu" id="gKaydet" type="button">Kaydet</button></div>
+    </div>
   </main>
   <button class="btn btn-koyu yuzen" id="yeniBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>Yeni Ürün</button>
 </section>
@@ -214,9 +284,9 @@ main{max-width:1100px;margin:0 auto;padding:22px 20px 120px}
   <div class="alan"><label for="fAd">Ürün adı <em>*</em></label><input type="text" id="fAd" placeholder="ör. Ayıcık Desenli Süet Takım" maxlength="120"></div>
   <div class="ikili">
     <div class="alan"><label for="fMarka">Marka</label><select id="fMarka"></select></div>
-    <div class="alan"><label for="fKumas">Kumaş</label><input type="text" id="fKumas" list="kumaslar" placeholder="ör. SÜET" maxlength="40"></div>
+    <div class="alan"><label for="fKumas">Kategori (kumaş)</label><select id="fKumas"></select><div class="ipucu">Liste "Kategoriler" sekmesinden yönetilir.</div></div>
   </div>
-  <div class="alan"><label for="fKategori">Kategori</label><input type="text" id="fKategori" list="kategoriler" placeholder="ör. Pijama Takımı" maxlength="60"></div>
+  <div class="alan"><label for="fKategori">Ürün türü</label><input type="text" id="fKategori" list="kategoriler" placeholder="ör. Pijama Takımı" maxlength="60"></div>
   <div class="alan">
     <div class="lbl">Bedenler</div>
     <div class="cipler" id="bedenler"></div>
@@ -239,7 +309,6 @@ main{max-width:1100px;margin:0 auto;padding:22px 20px 120px}
     <button type="submit" class="btn btn-koyu" id="kaydetBtn">Kaydet</button>
   </div>
 </form>
-<datalist id="kumaslar"></datalist>
 <datalist id="kategoriler"></datalist>
 
 <div class="perde" id="onayPerde" hidden></div>
@@ -251,6 +320,7 @@ main{max-width:1100px;margin:0 auto;padding:22px 20px 120px}
 <div class="bildirim" id="bildirim"></div>
 
 <script src="/config.js"></script>
+<script src="/tasarim.js"></script>
 <script>
 const A = window.AYAR;
 const $ = s => document.querySelector(s);
@@ -266,7 +336,8 @@ const IKON = {
   arti: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg>'
 };
 const BEDEN_HAZIR = ["S", "S-M", "M", "L", "L-XL", "XL", "XXL", "3XL", "4XL", "Standart"];
-const KUMAS_HAZIR = [...new Set([...(A.KUMASLAR || []), "SÜET", "KADİFE", "PAMUK", "PENYE", "PELUŞ", "POLAR", "VİSKON", "SATEN", "WELSOFT"])];
+const kumasAnahtar = k => String(k || "").trim().toLocaleUpperCase("tr");
+const kategoriler = () => [...new Set((AYAR.k || A.KUMASLAR || []).map(kumasAnahtar).filter(Boolean))];
 const KATEGORI_HAZIR = ["Pijama Takımı", "Sabahlık", "Ev Elbisesi", "Şortlu Takım", "Kapri Takım", "Lohusa", "Gecelik"];
 const DURUM_AD = {satista: "Satışta", tukendi: "Tükendi", gizli: "Gizli"};
 
@@ -277,6 +348,8 @@ const depo = {
 };
 let SIFRE = depo.al("enisa_yonet");
 let URUNLER = [], filtre = "hepsi";
+const T = window.TASARIM;
+let AYAR_SATIRI = null, AYAR = T.birlestir(null);
 const onizleme = {}; // yeni yüklenen fotoğrafların cihazdaki önizlemesi
 
 function bildir(m, kotu) {
@@ -318,7 +391,14 @@ $("#cikis").onclick = cikis;
 
 /* ---------- Liste ---------- */
 async function listeAl() {
-  try { URUNLER = (await api("liste")).urunler; ciz(); }
+  try {
+    const hepsi = (await api("liste")).urunler;
+    AYAR_SATIRI = hepsi.find(u => u.kod === T.AYAR_KOD) || null;
+    AYAR = AYAR_SATIRI ? T.cozumle(AYAR_SATIRI.aciklama) : T.birlestir(null);
+    URUNLER = hepsi.filter(u => u.kod !== T.AYAR_KOD);
+    document.documentElement.classList.toggle("buyuk-harf", !!AYAR.b);
+    ciz(); katBaslat(); gorunumBaslat();
+  }
   catch (h) { $("#liste").innerHTML = `<div class="bos"><b>Ürünler alınamadı</b>${esc(h.message)}</div>`; }
 }
 function ciz() {
@@ -403,12 +483,15 @@ function formAc(u) {
   F.yukleniyor = 0;
   $("#formBaslik").textContent = u ? "Ürünü Düzenle" : "Yeni Ürün";
   $("#fKod").value = F.kod || ""; $("#fAd").value = F.ad || ""; $("#fFiyat").value = F.fiyat || "";
-  $("#fKumas").value = F.kumas || ""; $("#fKategori").value = F.kategori || ""; $("#fAciklama").value = F.aciklama || "";
+  $("#fKategori").value = F.kategori || ""; $("#fAciklama").value = F.aciklama || "";
+  const kats = kategoriler(), mevcut = kumasAnahtar(F.kumas);
+  $("#fKumas").innerHTML = `<option value="">— Kategorisiz (sadece "Tümü"de görünür) —</option>` +
+    kats.map(k => `<option value="${esc(k)}" ${k === mevcut ? "selected" : ""}>${esc(k)}</option>`).join("") +
+    (mevcut && !kats.includes(mevcut) ? `<option value="${esc(mevcut)}" selected>${esc(mevcut)} (kategori listesinde yok)</option>` : "");
   const markalar = [...new Set([...MARKALAR, F.marka].filter(Boolean))];
   $("#fMarka").innerHTML = markalar.map(m => `<option ${m === F.marka ? "selected" : ""}>${esc(m)}</option>`).join("");
   $("#fYeni").checked = !!F.yeni;
   const tum = (dizi, alan) => [...new Set([...dizi, ...URUNLER.map(x => x[alan]).filter(Boolean)])];
-  $("#kumaslar").innerHTML = tum(KUMAS_HAZIR, "kumas").map(k => `<option value="${esc(k)}">`).join("");
   $("#kategoriler").innerHTML = tum(KATEGORI_HAZIR, "kategori").map(k => `<option value="${esc(k)}">`).join("");
   $("#formHata").textContent = "";
   fotoCiz(); bedenCiz(); durumCiz();
@@ -523,6 +606,210 @@ $("#form").addEventListener("submit", async e => {
     formKapat(); ciz(); bildir(`${v.urun.kod} kaydedildi`);
   } catch (h) { hata(h.message); }
   b.disabled = false; b.textContent = "Kaydet";
+});
+
+/* ---------- Sekmeler ---------- */
+let sekme = "urunler";
+$("#sekmeler").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (sekme === "kategoriler" && katDegisti() && b.dataset.s !== "kategoriler" && !confirm("Kategorilerde kaydedilmemiş değişiklik var. Yine de çıkılsın mı?")) return;
+  sekme = b.dataset.s;
+  document.querySelectorAll("#sekmeler button").forEach(x => x.classList.toggle("aktif", x === b));
+  document.querySelectorAll(".bolum").forEach(x => x.hidden = x.id !== "s-" + sekme);
+  $("#yeniBtn").hidden = sekme !== "urunler";
+  if (sekme === "gorunum") onizBaslat();
+  scrollTo(0, 0);
+});
+addEventListener("beforeunload", e => { if (katDegisti() || gDegisti()) { e.preventDefault(); e.returnValue = ""; } });
+
+/* ---------- Ayarları kaydet (tablodaki özel ayar satırına) ---------- */
+async function ayarKaydet(yeni) {
+  const metin = T.paketle(yeni);
+  if (metin.length > 1500) throw new Error("Ayarlar çok uzun oldu. Birkaç kategoriyi kısaltın ya da silin.");
+  const v = await api("kaydet", {urun: {
+    id: AYAR_SATIRI ? AYAR_SATIRI.id : undefined, kod: T.AYAR_KOD, ad: "SİTE AYARLARI (SİLMEYİN)",
+    marka: "", kategori: "", kumas: "", fiyat: "", aciklama: metin, bedenler: [], fotolar: ["ayar"], durum: "tukendi", yeni: false
+  }});
+  AYAR_SATIRI = v.urun;
+  AYAR = T.cozumle(v.urun.aciklama);
+  document.documentElement.classList.toggle("buyuk-harf", !!AYAR.b);
+  return AYAR;
+}
+
+/* ---------- Kategoriler ---------- */
+let KT = []; // taslak: [{ad, eski}]
+function katBaslat() { KT = kategoriler().map(ad => ({ad, eski: ad})); katCiz(); }
+const katSay = ad => URUNLER.filter(u => kumasAnahtar(u.kumas) === ad).length;
+function katDegisti() {
+  const k = kategoriler();
+  return KT.length !== k.length || KT.some((x, i) => x.ad !== k[i] || x.eski !== x.ad);
+}
+function katCiz() {
+  $("#katListe").innerHTML = KT.length ? KT.map((x, i) => {
+    const n = katSay(x.eski || x.ad), adDegisti = x.eski && x.eski !== x.ad;
+    return `<div class="k-satir" data-i="${i}">
+      <div class="tasi"><button type="button" class="ikon" data-k="yukari" ${i === 0 ? "disabled" : ""} aria-label="Yukarı">${IKON.yukari}</button></div>
+      <div class="ad">${x.duzenle ? `<input type="text" value="${esc(x.ad)}" maxlength="40" data-k="ad">` : esc(x.ad)}
+        <small class="${adDegisti || !x.eski ? "uyari" : ""}">${!x.eski ? `Yeni kategori · ${n} ürün` : adDegisti ? `Eski adı: ${esc(x.eski)} · ${n} ürün yeni ada taşınacak` : `${n} ürün`}</small></div>
+      <button type="button" class="ikon" data-k="${x.duzenle ? "tamam" : "duzenle"}" aria-label="${x.duzenle ? "Tamam" : "Adını değiştir"}">${x.duzenle ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 5 5 9-10"/></svg>' : IKON.kalem}</button>
+      <button type="button" class="ikon sil" data-k="sil" aria-label="Sil">${IKON.cop}</button>
+    </div>`;
+  }).join("") : `<div class="bos" style="padding:26px">Henüz kategori yok. Aşağıdan ekleyin.</div>`;
+  const d = katDegisti();
+  $("#katNot").textContent = d ? "Kaydedilmemiş değişiklik var" : (AYAR_SATIRI && AYAR.k ? "Kayıtlı" : "Varsayılan liste");
+  $("#katNot").classList.toggle("degisti", d);
+  const g = $("#katListe input[data-k=ad]"); if (g && document.activeElement !== g) { g.focus(); g.select(); }
+}
+function katAdAl(ham, haric) {
+  const ad = kumasAnahtar(ham);
+  if (!ad) { bildir("Kategori adı boş olamaz.", true); return null; }
+  if (ad === T.AYAR_KOD || KT.some((x, j) => j !== haric && x.ad === ad)) { bildir(ad + " zaten listede.", true); return null; }
+  return ad;
+}
+function adOnayla(i) {
+  const g = $(`.k-satir[data-i="${i}"] input`); if (!g) return true;
+  const ad = katAdAl(g.value, i); if (!ad) return false;
+  KT[i].ad = ad; KT[i].duzenle = false; return true;
+}
+$("#katListe").addEventListener("click", e => {
+  const b = e.target.closest("[data-k]"); if (!b || b.tagName === "INPUT") return;
+  const i = +b.closest(".k-satir").dataset.i, x = KT[i];
+  if (b.dataset.k === "yukari") { [KT[i - 1], KT[i]] = [KT[i], KT[i - 1]]; }
+  else if (b.dataset.k === "duzenle") { KT.forEach((y, j) => { if (j !== i) y.duzenle = false; }); x.duzenle = true; }
+  else if (b.dataset.k === "tamam") { if (!adOnayla(i)) return; }
+  else if (b.dataset.k === "sil") {
+    const n = x.eski ? katSay(x.eski) : 0;
+    if (!confirm(`${x.ad} kategorisi silinsin mi?` + (n ? `\n\nBu kategorideki ${n} ürün silinmez, sitede sadece "Tümü" altında görünür.` : ""))) return;
+    KT.splice(i, 1);
+  }
+  katCiz();
+});
+$("#katListe").addEventListener("keydown", e => {
+  if (e.target.dataset.k !== "ad") return;
+  if (e.key === "Enter") { e.preventDefault(); if (adOnayla(+e.target.closest(".k-satir").dataset.i)) katCiz(); }
+  if (e.key === "Escape") { e.stopPropagation(); KT[+e.target.closest(".k-satir").dataset.i].duzenle = false; katCiz(); }
+});
+$("#katEkleForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const ad = katAdAl($("#katYeni").value, -1); if (!ad) return;
+  KT.push({ad, eski: null}); $("#katYeni").value = ""; katCiz();
+});
+$("#katGeri").onclick = () => { if (!katDegisti() || confirm("Kaydedilmemiş değişiklikler geri alınsın mı?")) katBaslat(); };
+$("#katKaydet").onclick = async () => {
+  for (let i = 0; i < KT.length; i++) if (KT[i].duzenle && !adOnayla(i)) return;
+  const b = $("#katKaydet"); b.disabled = true; b.textContent = "Kaydediliyor…";
+  const tasinacak = KT.filter(x => x.eski && x.eski !== x.ad);
+  try {
+    await ayarKaydet(Object.assign({}, AYAR, {k: KT.map(x => x.ad)}));
+    // Adı değişen kategorilerdeki ürünleri yeni ada taşı
+    let tamam = 0, hatali = [];
+    for (const x of tasinacak) {
+      for (const u of URUNLER.filter(u => kumasAnahtar(u.kumas) === x.eski)) {
+        b.textContent = `Ürünler taşınıyor (${++tamam})…`;
+        try {
+          const v = await api("kaydet", {urun: Object.assign({}, u, {kumas: x.ad})});
+          const j = URUNLER.findIndex(y => y.id === v.urun.id); if (j >= 0) URUNLER[j] = v.urun;
+        } catch (h) { hatali.push(u.kod); }
+      }
+    }
+    katBaslat(); ciz();
+    bildir(hatali.length ? `Kategoriler kaydedildi ama şu ürünler taşınamadı: ${hatali.join(", ")}` : "Kategoriler kaydedildi", hatali.length > 0);
+    onizGonder();
+  } catch (h) { bildir(h.message, true); }
+  b.disabled = false; b.textContent = "Kaydet";
+};
+
+/* ---------- Yazı ve görünüm ---------- */
+let G = null; // taslak ayar
+const gDegisti = () => G && T.paketle(G) !== T.paketle(AYAR);
+function gorunumBaslat() { G = T.birlestir(AYAR); gorunumCiz(); }
+const fontSecenek = sec => ["sans-serif", "serif", "cursive"].map(tur =>
+  `<optgroup label="${{"sans-serif": "Sade (tırnaksız)", serif: "Klasik (tırnaklı)", cursive: "El yazısı"}[tur]}">` +
+  T.FONTLAR.filter(f => f.tur === tur).map(f => `<option ${f.ad === sec ? "selected" : ""}>${esc(f.ad)}</option>`).join("") + "</optgroup>").join("");
+const renkAlan = (etiket, ad, deger) => `<div class="g-alan"><label>${etiket}</label><div class="renk"><input type="color" data-g="${ad}" value="${esc(deger)}"><input type="text" data-g="${ad}" value="${esc(deger)}" maxlength="7" spellcheck="false"></div></div>`;
+const aralik = (etiket, ad, deger, min, max, adim, birim) => `<div class="g-alan"><label>${etiket}<span class="deger" data-gd="${ad}">${deger}${birim}</span></label><input type="range" data-g="${ad}" min="${min}" max="${max}" step="${adim}" value="${deger}"></div>`;
+function gorunumCiz() {
+  const a = G;
+  let h = `<div class="kutu"><h3>Genel</h3><div class="g-izgara">
+    <div class="g-alan"><label>Yazılar</label><select data-g="b"><option value="1" ${a.b ? "selected" : ""}>TÜMÜ BÜYÜK HARF</option><option value="0" ${a.b ? "" : "selected"}>Yazıldığı gibi</option></select></div>
+    ${aralik("Kayan görsellerin hızı", "h", a.h, 10, 150, 1, " px/sn")}
+    ${aralik("Görseller arası boşluk", "g", a.g, 0, 40, 1, " px")}
+  </div></div>`;
+  h += `<div class="kutu"><h3>Renkler</h3><div class="g-izgara">${Object.keys(a.r).map(k => renkAlan(T.RENK_AD[k], "r." + k, a.r[k])).join("")}</div></div>`;
+  h += T.OGELER.map(o => {
+    const d = a.t[o.k], p = "t." + o.k + ".";
+    return `<div class="kutu" data-oge="${o.k}"><h3>${esc(o.ad)}</h3>
+      <div class="ornek${o.k === "serit" ? " koyu" : ""}" data-ornek="${o.k}">${esc(o.ornek)}</div>
+      <div class="g-izgara">
+        <div class="g-alan"><label>Yazı tipi</label><select data-g="${p}f">${fontSecenek(d.f)}</select></div>
+        <div class="g-alan"><label>Boyut (px)</label><input type="number" data-g="${p}s" value="${d.s}" min="${o.b[0]}" max="${o.b[1]}" step="0.5"></div>
+        ${renkAlan("Renk", p + "c", d.c)}
+        <div class="g-alan"><label>Kalınlık</label><select data-g="${p}w">${[[400, "Normal"], [500, "Orta"], [600, "Yarı kalın"], [700, "Kalın"]].map(([v, ad]) => `<option value="${v}" ${d.w === v ? "selected" : ""}>${ad}</option>`).join("")}</select></div>
+        <div class="g-alan"><label>Stil</label><select data-g="${p}i"><option value="0" ${d.i ? "" : "selected"}>Düz</option><option value="1" ${d.i ? "selected" : ""}>Eğik (italik)</option></select></div>
+        ${aralik("Harf aralığı", p + "l", d.l, -0.05, 0.6, 0.01, " em")}
+      </div></div>`;
+  }).join("");
+  $("#gorunumAlanlar").innerHTML = h;
+  ornekleriGuncelle();
+}
+function ornekleriGuncelle() {
+  T.OGELER.forEach(o => {
+    const d = G.t[o.k], el = $(`[data-ornek="${o.k}"]`); if (!el) return;
+    T.fontYukle(d.f);
+    Object.assign(el.style, {fontFamily: T.aile(d.f), fontSize: d.s + "px", color: d.c, fontWeight: d.w, fontStyle: d.i ? "italic" : "normal", letterSpacing: d.l + "em", textTransform: G.b ? "uppercase" : "none"});
+  });
+  const d = gDegisti();
+  $("#gNot").textContent = d ? "Kaydedilmemiş değişiklik var" : (AYAR_SATIRI ? "Kayıtlı" : "Varsayılan görünüm");
+  $("#gNot").classList.toggle("degisti", !!d);
+  onizGonder();
+}
+function gAyarla(yol, deger) {
+  const p = yol.split("."); let o = G;
+  for (let i = 0; i < p.length - 1; i++) o = o[p[i]];
+  const son = p[p.length - 1];
+  if (["s", "l", "h", "g"].includes(son)) deger = Number(deger);
+  else if (["w", "i", "b"].includes(son)) deger = Number(deger);
+  o[son] = deger;
+  G = T.birlestir(G);
+}
+function gGirdi(e) {
+  const g = e.target.closest("[data-g]"); if (!g) return;
+  const yol = g.dataset.g;
+  if (g.type === "color") { g.nextElementSibling.value = g.value.toUpperCase(); gAyarla(yol, g.value.toUpperCase()); }
+  else if (g.closest(".renk")) {
+    const v = g.value.trim(); if (!/^#[0-9a-f]{6}$/i.test(v)) return;
+    g.previousElementSibling.value = v.toLowerCase(); gAyarla(yol, v.toUpperCase());
+  } else gAyarla(yol, g.value);
+  const gd = $(`[data-gd="${yol}"]`); if (gd) gd.textContent = g.value + gd.textContent.replace(/^[-\d.]+/, "");
+  ornekleriGuncelle();
+}
+$("#gorunumAlanlar").addEventListener("input", gGirdi);
+$("#gorunumAlanlar").addEventListener("change", gGirdi);
+$("#gGeri").onclick = () => { if (!gDegisti() || confirm("Kaydedilmemiş değişiklikler geri alınsın mı?")) gorunumBaslat(); };
+$("#gVarsayilan").onclick = () => {
+  if (!confirm("Yazı ve renk ayarları ilk haline dönsün mü? (Kategoriler değişmez. Kaydet'e basana kadar sitede bir şey değişmez.)")) return;
+  G = T.birlestir(Object.assign({}, T.VARSAYILAN, {k: AYAR.k})); gorunumCiz();
+};
+$("#gKaydet").onclick = async () => {
+  const b = $("#gKaydet"); b.disabled = true; b.textContent = "Kaydediliyor…";
+  try { await ayarKaydet(Object.assign({}, G, {k: AYAR.k})); gorunumBaslat(); bildir("Görünüm kaydedildi. Site birkaç saniye içinde güncellenir."); }
+  catch (h) { bildir(h.message, true); }
+  b.disabled = false; b.textContent = "Kaydet";
+};
+
+/* ---------- Canlı önizleme (sitenin kendisi, kaydedilmemiş ayarlarla) ---------- */
+let onizHazir = false;
+function onizBaslat() { if (!$("#onizCerceve").src) $("#onizCerceve").src = "/?onizleme=1"; }
+function onizGonder() {
+  const f = $("#onizCerceve"); if (!onizHazir || !f.contentWindow) return;
+  f.contentWindow.postMessage({tip: "enisa-onizleme", ayar: Object.assign({}, G || AYAR, {k: KT.length || katDegisti() ? KT.map(x => x.ad) : AYAR.k})}, location.origin);
+}
+$("#onizCerceve").addEventListener("load", () => { onizHazir = true; setTimeout(onizGonder, 300); });
+$("#onizleme").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.id === "onizYenile") { onizHazir = false; $("#onizCerceve").src = "/?onizleme=1&t=" + Date.now(); return; }
+  document.querySelectorAll("#onizleme [data-o]").forEach(x => x.classList.toggle("secili", x === b));
+  $("#onizleme").classList.toggle("tel", b.dataset.o === "tel");
 });
 
 /* ---------- Başlat ---------- */
