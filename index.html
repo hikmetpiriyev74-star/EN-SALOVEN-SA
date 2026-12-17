@@ -147,7 +147,11 @@ body:has(.m-perde.acik) .wa-yuzen{opacity:0;pointer-events:none}
 .arac{display:flex;gap:16px;align-items:center;justify-content:space-between;margin-bottom:34px;position:relative}
 /* Kategori düğmeleri soldan sağa, durmadan, kesintisiz kayar; üstüne gelince veya dokununca durur */
 .kategoriler{flex:1;min-width:0;overflow:hidden;padding:2px 0;position:relative}
-.kategoriler:not(.sabit)::before{content:"";position:absolute;left:0;top:0;bottom:0;width:34px;z-index:1;pointer-events:none;background:linear-gradient(90deg,var(--krem),transparent)}
+/* TÜMÜ solda sabit durur; kategoriler onun arkasından çıkıp sağa doğru akar */
+.kategoriler:not(.sabit) .kat-sabit{position:absolute;left:var(--tumu-sol,0px);top:2px;z-index:2;margin:0;box-shadow:0 0 0 6px var(--krem)}
+.kategoriler:not(.sabit) .kat-sabit::after{content:"";position:absolute;top:-2px;bottom:-2px;left:calc(100% + 6px);width:30px;pointer-events:none;background:linear-gradient(90deg,var(--krem),transparent)}
+.kategoriler:not(.sabit) .kat-sabit:not(.aktif){background:var(--krem)}
+.kategoriler:not(.sabit) .kat-sabit::before{content:"";position:absolute;top:-4px;bottom:-4px;right:calc(100% + 1px);width:var(--tumu-sol,0px);pointer-events:none;background:var(--krem)}
 /* Bilgisayarda düğmeler arama kutusunun arkasından geçip devam eder */
 @media (min-width:721px){.kategoriler:not(.sabit){margin-right:0}.arac .ara{position:absolute;right:0;top:50%;transform:translateY(-50%);z-index:2;border-radius:999px;box-shadow:0 0 0 10px var(--krem),0 10px 24px -14px rgba(35,30,28,.35)}}
 .kt{display:flex;width:max-content;will-change:transform}
@@ -392,6 +396,7 @@ body:has(.perde.acik) .bildirim.goster{transform:translate(-50%,0)}
   .arac{flex-direction:column-reverse;align-items:stretch;gap:12px;margin:0 -18px 24px;padding:0 18px}
   .kategoriler{margin:0 -18px;padding:2px 0}
   .kategoriler.sabit{padding:2px 18px}
+  .kategoriler{--tumu-sol:18px}
   .ara input{width:100%}
   .izgara{grid-template-columns:repeat(2,1fr);gap:26px 12px}
   .kart .foto{border-radius:4px}
@@ -573,8 +578,8 @@ body:has(.perde.acik) .bildirim.goster{transform:translate(-50%,0)}
   </div>
 </div>
 
-<script src="config.js?v=7"></script>
-<script src="tasarim.js?v=7"></script>
+<script src="config.js?v=8"></script>
+<script src="tasarim.js?v=8"></script>
 <script>
 const A = window.AYAR;
 const $ = s => document.querySelector(s);
@@ -682,9 +687,10 @@ function katCiz(zorla) {
   if (anahtar !== katAnahtar || zorla) {
     katAnahtar = anahtar;
     const dugme = (k, kopya) => `<button class="kat" data-k="${esc(k)}"${kopya ? ' aria-hidden="true" tabindex="-1"' : ""}>${esc(k)}</button>`;
-    const takim = kopya => KATS.map(k => dugme(k, kopya)).join("");
+    const digerleri = KATS.filter(k => k !== "Tümü");
+    const takim = kopya => (kay ? digerleri : KATS).map(k => dugme(k, kopya)).join("");
     kap.classList.toggle("sabit", !kay);
-    kap.innerHTML = `<div class="kt" id="katSerit">${takim(0)}</div>`;
+    kap.innerHTML = (kay ? `<button class="kat kat-sabit" data-k="Tümü">Tümü</button>` : "") + `<div class="kt" id="katSerit">${takim(0)}</div>`;
     if (kay) {
       const t = $("#katSerit"), bir = t.scrollWidth;
       // bir yarı ekrandan geniş olmalı; ölçülemezse (sayfa henüz çizilmediyse) 3 takım yeter
