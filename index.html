@@ -101,7 +101,8 @@ body:has(.m-perde.acik) .wa-yuzen{opacity:0;pointer-events:none}
 .menu{position:fixed;z-index:76;top:0;left:0;bottom:0;width:min(380px,88vw);background:var(--fildisi);display:flex;flex-direction:column;transform:translateX(-102%);transition:transform .38s cubic-bezier(.2,.8,.2,1);box-shadow:20px 0 50px -30px rgba(0,0,0,.4)}
 .menu.acik{transform:none}
 .m-bas{display:flex;align-items:center;gap:10px;padding:20px 20px 16px 24px;border-bottom:1px solid rgba(184,138,131,.22)}
-.m-bas .logo{text-align:left}
+.m-bas .logo{text-align:left;flex:1;min-width:0}
+.ust .logo{min-width:0}
 .m-bas .logo .ad{font-size:calc(var(--logo-s) * .7)}
 .m-bas .logo .alt{padding-left:0;margin-top:5px;font-size:8.5px}
 .m-bas .p-kapat{position:static;margin-left:auto;flex:none;border:1px solid rgba(35,30,28,.12)}
@@ -986,6 +987,39 @@ sepetKaydet(false);
   }
 })();
 
+</script>
+<script>
+// Logo yazısı, panelden seçilen yazı tipi, boyut ve harf aralığı ne olursa olsun
+// telefonda yanlardaki düğmelerin arasına sığsın: taşarsa kendiliğinden küçülür.
+(function () {
+  function logoSigdir() {
+    document.querySelectorAll("header .logo .ad, .m-bas .logo .ad").forEach(function (ad) {
+      ad.style.fontSize = "";
+      var kap = ad.closest(".logo"), genis = kap.clientWidth;
+      if (!genis) return;
+      for (var i = 0; i < 4; i++) {
+        var w = ad.getBoundingClientRect().width;
+        if (w <= genis) break;
+        var fs = parseFloat(getComputedStyle(ad).fontSize);
+        ad.style.fontSize = Math.max(10, fs * genis / w * 0.97) + "px";
+      }
+    });
+  }
+  var zaman;
+  function planla() { clearTimeout(zaman); zaman = setTimeout(logoSigdir, 60); }
+  logoSigdir();
+  window.addEventListener("resize", planla);
+  window.addEventListener("load", planla);
+  if (document.fonts) {
+    document.fonts.ready.then(planla);
+    document.fonts.addEventListener && document.fonts.addEventListener("loadingdone", planla);
+  }
+  // Panel ayarları (yazı tipi, boyut) yüklendiğinde de yeniden hesapla
+  new MutationObserver(planla).observe(document.documentElement, {attributes: true, attributeFilter: ["style", "class"]});
+  document.querySelectorAll("header, .m-bas").forEach(function (el) {
+    if (window.ResizeObserver) new ResizeObserver(planla).observe(el);
+  });
+})();
 </script>
 </body>
 </html>
