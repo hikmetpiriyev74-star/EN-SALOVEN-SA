@@ -228,19 +228,26 @@ body:has(.perde.acik) .wa-yuzen{opacity:0;pointer-events:none}
 .rozet{position:absolute;top:-5px;right:-5px;min-width:19px;height:19px;padding:0 5px;border-radius:999px;background:var(--gul);color:#fff;font-size:10.5px;font-weight:600;line-height:19px;text-align:center;letter-spacing:0;box-shadow:0 0 0 2px var(--krem)}
 .rozet.zipla{animation:zipla .45s cubic-bezier(.2,.8,.2,1)}
 @keyframes zipla{40%{transform:scale(1.35)}}
-.paket{margin-top:12px;display:flex;justify-content:center}
-.paket .ekle{height:38px;padding:0 18px;border-radius:999px;border:1px solid rgba(35,30,28,.22);font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;display:inline-flex;align-items:center;gap:7px;transition:.2s}
-.paket .ekle:hover{background:var(--murekkep);color:#fff;border-color:var(--murekkep)}
+.paket{margin-top:12px;display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px}
+.paket .ekle{height:38px;padding:0 18px;border-radius:999px;background:var(--murekkep);color:#fff;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:.2s}
+.paket .ekle:hover{background:#000}
+.paket .sec{background:transparent;color:var(--murekkep);border:1px solid rgba(35,30,28,.22)}
+.paket .sec button:hover{background:var(--bej)}
+.paket .sepette{flex-basis:100%;text-align:center;font-size:11px;color:var(--gul);letter-spacing:.02em}
 .paket .ekle svg{width:15px;height:15px}
 .sayac{display:inline-flex;align-items:center;height:38px;border-radius:999px;background:var(--murekkep);color:#fff}
 .sayac button{width:38px;height:38px;border-radius:50%;font-size:19px;line-height:1;display:grid;place-items:center;transition:background .2s}
 .sayac button:hover{background:rgba(255,255,255,.14)}
 .sayac span{min-width:62px;text-align:center;font-size:12.5px;letter-spacing:.04em}
 .sayac span b{font-weight:600;font-size:14px}
-.p-paket{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:12px}
+.p-paket{margin-bottom:12px}
+.p-paket .yazi{margin-bottom:10px}
 .p-paket .yazi b{display:block;font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;font-weight:500}
 .p-paket .yazi small{display:block;font-size:11.5px;color:var(--gri);margin-top:2px;text-align:left}
-.p-paket .paket{margin:0;flex:none}
+.p-paket .paket{margin:0;justify-content:flex-start;flex-wrap:nowrap}
+.p-paket .paket .ekle{flex:1}
+.p-paket .paket .sepette{display:none}
+.p-paket .sepette-p{font-size:12px;color:var(--gul);margin-top:8px}
 .p-paket .ekle,.p-paket .sayac{height:46px}
 .p-paket .sayac button{width:46px;height:46px}
 .p-paket .ekle{padding:0 22px}
@@ -465,7 +472,7 @@ body:has(.perde.acik) .bildirim.goster{transform:translate(-50%,0)}
       <div><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3Z"/></svg></span>Dayanıklı</div>
     </div>
     <div class="p-wa">
-      <div class="p-paket" id="pPaket"><div class="yazi"><b>Paket sayısı</b><small>1 paket = 1 asorti seri</small></div><div class="paket" id="pPaketSec"></div></div>
+      <div class="p-paket" id="pPaket"><div class="yazi"><b>Paket sayısı</b><small>1 paket = 1 asorti seri</small></div><div class="paket" id="pPaketSec"></div><div class="sepette-p" id="pSepette"></div></div>
       <a class="btn" id="pWa" href="#" target="_blank" rel="noopener">WhatsApp'tan Sipariş Ver</a>
       <small>Ürün kodu mesaja otomatik eklenir. Birden çok ürün için sepeti kullanın.</small>
     </div>
@@ -598,7 +605,7 @@ function ciz() {
         <div class="kodsatir">KOD <b>${esc(u.kod)}</b>${u.kumas ? " · " + esc(u.kumas) : ""}</div>
         <h3>${esc(u.ad)}</h3>
         ${u.fiyat ? `<div class="fiyat">${esc(fiyatYaz(u.fiyat))}</div>` : ""}
-        ${tk ? "" : `<div class="paket" data-pk="${esc(u.id)}">${paketHtml(adetOf(u.id))}</div>`}
+        ${tk ? "" : `<div class="paket" data-pk="${esc(u.id)}">${paketHtml(u.id)}</div>`}
       </div>
     </article>`;
   }).join("") : `<p class="bos">${!URUNLER.length ? "Ürünler çok yakında burada." : q ? "Aradığınız ürün bulunamadı." : "Bu kategoriye yakında ürün eklenecek."}</p>`;
@@ -628,7 +635,7 @@ function ac(id) {
   $("#pFiyat").textContent = fiyatYaz(secili.fiyat);
   $("#pAciklama").textContent = secili.aciklama || ""; $("#pAciklama").hidden = !secili.aciklama;
   $("#pPaket").hidden = secili.durum === "tukendi";
-  $("#pPaketSec").dataset.pk = secili.id; $("#pPaketSec").innerHTML = paketHtml(adetOf(secili.id));
+  $("#pPaketSec").dataset.pk = secili.id; secimCiz(secili.id);
   guncelle();
   $("#perde").classList.add("acik"); $("#pencere").classList.add("acik");
   $("#pencere").scrollTop = 0; document.querySelector(".p-bilgi").scrollTop = 0;
@@ -673,9 +680,30 @@ let SEPET = (oku(SEPET_ANAHTAR) || []).filter(s => s && s.id && s.adet > 0);
 const ARTI_IKON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14M5 12h14"/></svg>';
 const adetOf = id => (SEPET.find(s => s.id === id) || {}).adet || 0;
 const toplamPaket = () => SEPET.reduce((t, s) => t + s.adet, 0);
-const paketHtml = q => q
-  ? `<div class="sayac"><button type="button" data-pk-a="-" aria-label="Bir paket azalt">−</button><span><b>${q}</b> paket</span><button type="button" data-pk-a="+" aria-label="Bir paket artır">+</button></div>`
-  : `<button type="button" class="ekle" data-pk-a="+">${ARTI_IKON}Sepete Ekle</button>`;
+// Ürünün altında: paket sayısı seçimi ve ayrı "Sepete Ekle" düğmesi
+const SECIM = {};
+const secimOf = id => SECIM[id] || 1;
+const paketHtml = id => {
+  const q = secimOf(id), var_ = adetOf(id);
+  return `<div class="sayac sec"><button type="button" data-sec="-" aria-label="Bir paket azalt">−</button><span><b>${q}</b> paket</span><button type="button" data-sec="+" aria-label="Bir paket artır">+</button></div>` +
+    `<button type="button" class="ekle" data-ekle>${ARTI_IKON}Sepete Ekle</button>` +
+    (var_ ? `<small class="sepette">Sepette: ${var_} paket</small>` : "");
+};
+// Sepetin içinde: paket sayısını değiştirme
+const sayacHtml = q => `<div class="sayac"><button type="button" data-pk-a="-" aria-label="Bir paket azalt">−</button><span><b>${q}</b> paket</span><button type="button" data-pk-a="+" aria-label="Bir paket artır">+</button></div>`;
+function secimCiz(id) {
+  document.querySelectorAll("[data-pk]").forEach(el => { if (el.dataset.pk === id) el.innerHTML = paketHtml(id); });
+  if (secili && secili.id === id) $("#pSepette").textContent = adetOf(id) ? `Sepette: ${adetOf(id)} paket` : "";
+}
+function sepeteEkle(id, n) {
+  const u = URUNLER.find(x => x.id === id); if (!u || n < 1) return;
+  let s = SEPET.find(x => x.id === id);
+  if (!s) { s = {...ozet(u), adet: 0}; SEPET.push(s); }
+  s.adet = Math.min(99, s.adet + n);
+  SECIM[id] = 1;
+  sepetKaydet(true);
+  bildir(`KOD ${s.kod}: ${n} paket sepete eklendi`);
+}
 const ozet = u => ({id: u.id, kod: u.kod, ad: u.ad, kumas: u.kumas || "", foto: (u.fotolar || [])[0] || "", fiyat: u.fiyat || "", durum: u.durum || ""});
 function sepetTazele() {
   // Panelde ürün bilgisi değiştiyse sepetteki kopyayı güncelle
@@ -692,11 +720,12 @@ function adetDegis(id, fark) {
   s.adet = Math.max(0, Math.min(99, s.adet + fark));
   if (!s.adet) SEPET = SEPET.filter(x => x !== s);
   sepetKaydet(true);
-  if (fark > 0 && s.adet === 1) bildir(`KOD ${s.kod} sepete eklendi`);
 }
 function sepetKaydet(zipla) {
   yaz(SEPET_ANAHTAR, SEPET);
-  document.querySelectorAll("[data-pk]").forEach(el => { if (el.dataset.pk) el.innerHTML = paketHtml(adetOf(el.dataset.pk)); });
+  document.querySelectorAll("[data-pk]").forEach(el => { if (el.dataset.pk) secimCiz(el.dataset.pk); });
+  document.querySelectorAll("[data-sk]").forEach(el => { el.innerHTML = sayacHtml(adetOf(el.dataset.sk)); });
+  if (secili) secimCiz(secili.id);
   const t = toplamPaket(), r = $("#rozet");
   r.textContent = t; r.hidden = !t;
   if (zipla && t) { r.classList.remove("zipla"); void r.offsetWidth; r.classList.add("zipla"); }
@@ -727,7 +756,7 @@ function sepetCiz() {
         <div class="s-kod">KOD <b>${esc(s.kod)}</b>${s.kumas ? " · " + esc(s.kumas) : ""}</div>
         <div class="s-ad">${esc(s.ad)}</div>
         ${s.durum === "tukendi" ? '<div class="s-not uyari">Bu ürün şu an tükendi</div>' : f ? `<div class="s-not">${esc(f)}</div>` : ""}
-        <div class="paket" data-pk="${esc(s.id)}">${paketHtml(s.adet)}</div>
+        <div class="paket" data-sk="${esc(s.id)}">${sayacHtml(s.adet)}</div>
       </div>
       <button class="s-sil" type="button" data-sil="${esc(s.id)}" aria-label="Sepetten çıkar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     </div>`;
@@ -751,10 +780,20 @@ function bildir(metin) {
 }
 $("#bildirim").addEventListener("click", () => { $("#bildirim").classList.remove("goster"); kapat(); sepetAc(); });
 document.addEventListener("click", e => {
-  const b = e.target.closest("[data-pk-a]"); if (!b) return;
-  const kutu = b.closest("[data-pk]"); if (!kutu || !kutu.dataset.pk) return;
-  e.preventDefault();
-  adetDegis(kutu.dataset.pk, b.dataset.pkA === "+" ? 1 : -1);
+  const sec = e.target.closest("[data-sec]"), ekle = e.target.closest("[data-ekle]"), sk = e.target.closest("[data-pk-a]");
+  if (sec || ekle) {
+    const kutu = (sec || ekle).closest("[data-pk]"); if (!kutu || !kutu.dataset.pk) return;
+    e.preventDefault();
+    const id = kutu.dataset.pk;
+    if (sec) { SECIM[id] = Math.max(1, Math.min(99, secimOf(id) + (sec.dataset.sec === "+" ? 1 : -1))); secimCiz(id); }
+    else sepeteEkle(id, secimOf(id));
+    return;
+  }
+  if (sk) {
+    const kutu = sk.closest("[data-sk]"); if (!kutu) return;
+    e.preventDefault();
+    adetDegis(kutu.dataset.sk, sk.dataset.pkA === "+" ? 1 : -1);
+  }
 });
 $("#sepetAc").addEventListener("click", sepetAc);
 $("#sKapat").addEventListener("click", sepetKapat);
