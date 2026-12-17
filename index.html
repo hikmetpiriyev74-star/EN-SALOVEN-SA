@@ -411,7 +411,7 @@ const WA_HATLAR = (A.WA_NUMARALAR || []).filter(h => h && h.no);
 const telYaz = no => { const d = String(no).replace(/\D/g, "").replace(/^90/, "0"); return d.length === 11 ? `${d.slice(0,4)} ${d.slice(4,7)} ${d.slice(7,9)} ${d.slice(9)}` : d; };
 document.addEventListener("click", e => {
   const a = e.target.closest('a[href^="https://wa.me/"]');
-  if (!a || WA_HATLAR.length < 2) return;
+  if (!a || a.closest("#waSec") || WA_HATLAR.length < 2) return;
   e.preventDefault();
   const q = a.href.includes("?") ? a.href.slice(a.href.indexOf("?")) : "";
   const ikon = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z"/></svg>';
