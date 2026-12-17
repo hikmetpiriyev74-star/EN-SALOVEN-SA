@@ -7,6 +7,12 @@ window.AYAR = {
   // WhatsApp sipariş hattı (başında 90, boşluksuz)
   WA_NUMARA: "905436580502",
 
+  // Birden fazla hat: WhatsApp butonlarına basınca müşteri hangi hattan yazacağını seçer
+  WA_NUMARALAR: [
+    { ad: "1. Hat", no: "905436580502" },
+    { ad: "2. Hat", no: "905362588202" }
+  ],
+
   INSTAGRAM: "enisahomewear",
 
   // Markalar (panelde seçim listesi olarak çıkar)

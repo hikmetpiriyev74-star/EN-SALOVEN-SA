@@ -168,6 +168,15 @@ footer small{font-size:11px;letter-spacing:.24em;color:var(--gri);text-transform
 .perde{position:fixed;inset:0;background:rgba(35,30,28,.45);z-index:50;opacity:0;pointer-events:none;transition:opacity .3s}
 .perde.acik{opacity:1;pointer-events:auto}
 body:has(.perde.acik) .wa-yuzen{opacity:0;pointer-events:none}
+/* WhatsApp hat seçimi */
+.wa-sec{position:fixed;inset:0;z-index:90;display:none;align-items:center;justify-content:center;background:rgba(35,30,28,.5);padding:20px}
+.wa-sec.acik{display:flex}
+.wa-sec .kutu{background:var(--fildisi);border-radius:24px;padding:26px 22px 18px;width:min(380px,100%);text-align:center;box-shadow:0 30px 60px -20px rgba(0,0,0,.4)}
+.wa-sec h4{font-family:var(--serif);font-weight:500;font-size:24px;margin-bottom:6px}
+.wa-sec p{font-size:13px;color:var(--gri);margin-bottom:18px}
+.wa-sec .hat{display:flex;align-items:center;justify-content:center;gap:10px;height:54px;border-radius:999px;background:#25D366;color:#fff;font-weight:600;font-size:14.5px;margin-bottom:10px}
+.wa-sec .hat svg{width:22px;height:22px}
+.wa-sec .vazgec{margin-top:4px;font-size:13px;color:var(--gri);padding:8px 16px;background:none}
 .pencere{position:fixed;z-index:60;left:50%;top:50%;width:min(940px,92vw);max-height:90vh;transform:translate(-50%,-46%);opacity:0;pointer-events:none;transition:.35s;background:var(--fildisi);border-radius:28px;overflow:hidden;display:grid;grid-template-columns:1fr 1fr}
 .pencere.acik{opacity:1;pointer-events:auto;transform:translate(-50%,-50%)}
 .p-foto{background:#fff;min-height:100%}
@@ -382,12 +391,35 @@ body:has(.perde.acik) .wa-yuzen{opacity:0;pointer-events:none}
   </div>
 </div>
 
+<div class="wa-sec" id="waSec" role="dialog" aria-modal="true" aria-label="WhatsApp hattı seçin">
+  <div class="kutu">
+    <h4>WhatsApp'tan yazın</h4>
+    <p>Dilediğiniz hattan bize ulaşabilirsiniz.</p>
+    <div id="waHatlar"></div>
+    <button class="vazgec" id="waVazgec" type="button">Vazgeç</button>
+  </div>
+</div>
+
 <script src="config.js"></script>
 <script>
 const A = window.AYAR;
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const waLink = msj => `https://wa.me/${A.WA_NUMARA}?text=${encodeURIComponent(msj)}`;
+// Birden fazla WhatsApp hattı varsa, WhatsApp bağlantılarına basınca hat seçtirilir (mesaj aynen korunur).
+const WA_HATLAR = (A.WA_NUMARALAR || []).filter(h => h && h.no);
+const telYaz = no => { const d = String(no).replace(/\D/g, "").replace(/^90/, "0"); return d.length === 11 ? `${d.slice(0,4)} ${d.slice(4,7)} ${d.slice(7,9)} ${d.slice(9)}` : d; };
+document.addEventListener("click", e => {
+  const a = e.target.closest('a[href^="https://wa.me/"]');
+  if (!a || WA_HATLAR.length < 2) return;
+  e.preventDefault();
+  const q = a.href.includes("?") ? a.href.slice(a.href.indexOf("?")) : "";
+  const ikon = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z"/></svg>';
+  $("#waHatlar").innerHTML = WA_HATLAR.map(h =>
+    `<a class="hat" href="https://wa.me/${esc(h.no)}${esc(q)}" target="_blank" rel="noopener">${ikon}${esc(h.ad ? h.ad + " · " : "")}${esc(telYaz(h.no))}</a>`).join("");
+  $("#waSec").classList.add("acik");
+}, true);
+$("#waSec").addEventListener("click", e => { if (e.target.id === "waSec" || e.target.id === "waVazgec" || e.target.closest(".hat")) $("#waSec").classList.remove("acik"); });
 const fiyatYaz = f => {
   f = String(f || "").trim();
   if (!f) return "";
