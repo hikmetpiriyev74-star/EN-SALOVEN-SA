@@ -24,6 +24,7 @@
   /* Panelden değişebilen değerler (Görünüm sekmesi). Buradakiler varsayılan. */
   --r-zemin:#F6F1EC;--r-kart:#FBF8F5;--r-bej:#EADFD6;--r-vurgu:#B88A83;--r-etiket:#D6B1AB;--r-koyu:#231E1C;--r-soluk:#7D726D;
   --logo-f:"Cormorant Garamond", Georgia, serif;--logo-s:30px;--logo-c:#231E1C;--logo-w:600;--logo-i:normal;--logo-l:0.06em;
+  --alt-f:Montserrat, sans-serif;--alt-s:9.5px;--alt-c:#7D726D;--alt-w:400;--alt-i:normal;--alt-l:0.62em;
   --serit-f:"Montserrat", system-ui, sans-serif;--serit-s:11.5px;--serit-c:#EFE5DE;--serit-w:400;--serit-i:normal;--serit-l:0.14em;
   --menu-f:"Montserrat", system-ui, sans-serif;--menu-s:13px;--menu-c:#231E1C;--menu-w:500;--menu-i:normal;--menu-l:0.12em;
   --baslik-f:"Cormorant Garamond", Georgia, serif;--baslik-s:44px;--baslik-c:#231E1C;--baslik-w:500;--baslik-i:normal;--baslik-l:0.06em;
@@ -71,7 +72,7 @@ header{position:sticky;top:0;z-index:30;background:rgba(246,241,236,.92);backdro
 .logo{text-align:center;line-height:1}
 .logo .ad{font-family:var(--logo-f);font-weight:var(--logo-w);font-style:var(--logo-i);font-size:var(--logo-s);letter-spacing:var(--logo-l);color:var(--logo-c)}
 .logo .ad i{font-style:italic;font-weight:500;color:var(--gul);padding:0 .12em}
-.logo .alt{display:block;font-size:9.5px;letter-spacing:.62em;margin-top:6px;color:var(--gri);padding-left:.62em}
+.logo .alt{display:block;font-family:var(--alt-f);font-size:var(--alt-s);font-weight:var(--alt-w);font-style:var(--alt-i);letter-spacing:var(--alt-l);color:var(--alt-c);margin-top:6px;padding-left:var(--alt-l)}
 .ust-sol,.ust-sag{display:flex;align-items:center;gap:10px}
 .ust-sag{justify-content:flex-end;gap:10px}
 .ikon-btn{transition:background .2s,color .2s,border-color .2s}
@@ -104,7 +105,7 @@ body:has(.m-perde.acik) .wa-yuzen{opacity:0;pointer-events:none}
 .m-bas .logo{text-align:left;flex:1;min-width:0}
 .ust .logo{min-width:0}
 .m-bas .logo .ad{font-size:calc(var(--logo-s) * .7)}
-.m-bas .logo .alt{padding-left:0;margin-top:5px;font-size:8.5px}
+.m-bas .logo .alt{padding-left:0;margin-top:5px;font-size:calc(var(--alt-s) * .9)}
 .m-bas .p-kapat{position:static;margin-left:auto;flex:none;border:1px solid rgba(35,30,28,.12)}
 .m-ic{flex:1;overflow:auto;padding:10px 0 20px;overscroll-behavior:contain}
 .m-grup{padding:14px 24px 6px;font-family:var(--kucuk-f);font-size:var(--kucuk-s);font-weight:var(--kucuk-w);letter-spacing:var(--kucuk-l);color:var(--gri)}
@@ -352,7 +353,7 @@ body:has(.perde.acik) .bildirim.goster{transform:translate(-50%,0)}
   #mobilAra{display:grid!important}
   .logo .ad{font-size:min(calc(var(--logo-s) * .7), calc((100vw - 214px) / 10.4))}
   footer .logo .ad{font-size:calc(var(--logo-s) * .73)}
-  .logo .alt{font-size:8px;margin-top:4px}
+  .logo .alt{font-size:calc(var(--alt-s) * .84);margin-top:4px}
   .vitrin{padding:18px 0 26px}
   .vs{padding:6px 0 22px}
   .vs button{width:46vw}
@@ -621,6 +622,7 @@ function ayarAl(a) {
   $("#baslikSus").textContent = Y.sus; $("#baslikSus").hidden = !Y.sus;
   $("#baslikH").textContent = Y.baslik; $("#baslikH").hidden = !Y.baslik;
   $("#baslik").hidden = !Y.sus && !Y.baslik;
+  document.querySelectorAll(".logo .alt").forEach(e => { e.textContent = Y.alt; e.hidden = !Y.alt; });
   if (!KATS.includes(aktifKat)) aktifKat = "Tümü";
 }
 function yukle(liste) {

@@ -36,6 +36,7 @@
   // Ayarlanabilen yazı grupları. b = boyut sınırları (px)
   const OGELER = [
     {k: "logo",   ad: "Logo yazısı",                  ornek: "ENİSA & LOVENİSA", b: [14, 80]},
+    {k: "alt",    ad: "Logo altı yazısı (HOMEWEAR)",  ornek: "HOMEWEAR", b: [6, 30]},
     {k: "serit",  ad: "Üst duyuru şeridi",            ornek: "Siparişleriniz için WhatsApp'tan yazın", b: [8, 20]},
     {k: "menu",   ad: "Menü yazıları",                ornek: "Koleksiyon · Nasıl Sipariş Verilir", b: [10, 24]},
     {k: "baslik", ad: "Bölüm başlıkları",             ornek: "Ev Giyim & Pijama", b: [18, 80]},
@@ -52,13 +53,14 @@
     v: 1,
     b: 1,                       // tüm yazılar büyük harf
     k: null,                    // kategoriler (null = config.js'teki KATEGORILER)
-    y: {serit: "Siparişleriniz için WhatsApp'tan yazın · Türkiye'nin her yerine kargo", sus: "", baslik: ""}, // sayfa yazıları (boş = gösterme)
+    y: {alt: "HOMEWEAR", serit: "Siparişleriniz için WhatsApp'tan yazın · Türkiye'nin her yerine kargo", sus: "", baslik: ""}, // sayfa yazıları (boş = gösterme)
     h: 45,                      // kayan şerit hızı (px/saniye)
     kh: 30,                     // kategori düğmelerinin kayma hızı (px/saniye, 0 = durur)
     g: 16,                      // kayan şeritte görseller arası boşluk (px)
     r: {zemin: "#F6F1EC", kart: "#FBF8F5", bej: "#EADFD6", vurgu: "#B88A83", etiket: "#D6B1AB", koyu: "#231E1C", soluk: "#7D726D"},
     t: {
       logo:   {f: "Cormorant Garamond", s: 42, c: "#231E1C", w: 600, i: 0, l: 0.06},
+      alt:    {f: "Montserrat", s: 9.5, c: "#7D726D", w: 400, i: 0, l: 0.62},
       serit:  {f: "Montserrat", s: 11.5, c: "#EFE5DE", w: 400, i: 0, l: 0.14},
       menu:   {f: "Montserrat", s: 13, c: "#231E1C", w: 500, i: 0, l: 0.12},
       baslik: {f: "Cormorant Garamond", s: 44, c: "#231E1C", w: 500, i: 0, l: 0.06},
