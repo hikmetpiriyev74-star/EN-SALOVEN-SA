@@ -12,13 +12,16 @@ window.AYAR = {
   // Markalar (panelde seçim listesi olarak çıkar)
   MARKALAR: ["Lovenisa", "Enisa"],
 
+  // Kumaş kategorileri: sitede filtre düğmeleri bu sırayla çıkar. Ürünün kumaşı panelde tam bu adla yazılmalı.
+  KUMASLAR: ["SÜPREM", "MİLAN", "KADİFE", "VİSKON", "İNTERLOK", "SÜPREM KISA KOL", "SÜPREM KAPRİ"],
+
   // Ana sayfadaki büyük yazılar – sezon değişince buradan güncellenir
   VITRIN: {
     ustNot: "Yeni Sezon Koleksiyonu",
     el: "soft",
     baslik: "WINTER",
     alt: "Hissettiren sıcaklık",
-    aciklama: "Süet, kadife ve pamuklu pijama takımlarımızı inceleyin. Beğendiğiniz modeli ve bedeni seçin, tek dokunuşla WhatsApp'tan sipariş verin."
+    aciklama: "Süet, kadife ve pamuklu pijama takımlarımızı inceleyin. Beğendiğiniz modeli seçin, tek dokunuşla WhatsApp'tan sipariş verin."
   }
 };
 

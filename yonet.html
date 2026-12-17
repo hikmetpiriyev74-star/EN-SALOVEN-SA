@@ -266,7 +266,7 @@ const IKON = {
   arti: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg>'
 };
 const BEDEN_HAZIR = ["S", "S-M", "M", "L", "L-XL", "XL", "XXL", "3XL", "4XL", "Standart"];
-const KUMAS_HAZIR = ["SÜET", "KADİFE", "PAMUK", "PENYE", "PELUŞ", "POLAR", "VİSKON", "SATEN", "WELSOFT"];
+const KUMAS_HAZIR = [...new Set([...(A.KUMASLAR || []), "SÜET", "KADİFE", "PAMUK", "PENYE", "PELUŞ", "POLAR", "VİSKON", "SATEN", "WELSOFT"])];
 const KATEGORI_HAZIR = ["Pijama Takımı", "Sabahlık", "Ev Elbisesi", "Şortlu Takım", "Kapri Takım", "Lohusa", "Gecelik"];
 const DURUM_AD = {satista: "Satışta", tukendi: "Tükendi", gizli: "Gizli"};
 
