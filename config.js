@@ -5,11 +5,11 @@ window.AYAR = {
   SCRIPT_URL: "https://script.google.com/macros/s/AKfycbxKLVL8HnLXL5fqHHLd8JZyZxfDdrcWd1vYPcchK8iqt-Sx-T311ZoschneRm-qLZUW/exec",
 
   // WhatsApp sipariş hattı (başında 90, boşluksuz)
-  WA_NUMARA: "905436580502",
+  WA_NUMARA: "905378783502",
 
   // Birden fazla hat: WhatsApp butonlarına basınca müşteri hangi hattan yazacağını seçer
   WA_NUMARALAR: [
-    { ad: "1. Hat", no: "905436580502" },
+    { ad: "1. Hat", no: "905378783502" },
     { ad: "2. Hat", no: "905362588202" }
   ],
 
