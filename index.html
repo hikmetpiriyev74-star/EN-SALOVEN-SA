@@ -149,7 +149,8 @@ body:has(.m-perde.acik) .wa-yuzen{opacity:0;pointer-events:none}
 .kategoriler{flex:1;min-width:0;overflow:hidden;padding:2px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
 .kt{display:flex;width:max-content;will-change:transform;backface-visibility:hidden;animation:kt var(--kd,60s) linear infinite}
 @keyframes kt{from{transform:translate3d(-50%,0,0)}to{transform:translate3d(0,0,0)}}
-.kategoriler:hover .kt,.kt.dur{animation-play-state:paused}
+.kt.dur{animation-play-state:paused}
+@media (hover:hover) and (pointer:fine){.kategoriler:hover .kt{animation-play-state:paused}}
 .kategoriler.sabit{overflow-x:auto;scrollbar-width:none;-webkit-mask-image:none;mask-image:none}
 .kategoriler.sabit::-webkit-scrollbar{display:none}
 .kategoriler.sabit .kt{animation:none;transform:none}
@@ -545,8 +546,8 @@ body:has(.perde.acik) .bildirim.goster{transform:translate(-50%,0)}
   </div>
 </div>
 
-<script src="config.js"></script>
-<script src="tasarim.js"></script>
+<script src="config.js?v=6"></script>
+<script src="tasarim.js?v=6"></script>
 <script>
 const A = window.AYAR;
 const $ = s => document.querySelector(s);
@@ -647,7 +648,8 @@ function katCiz(zorla) {
   $("#mKategoriler").innerHTML = KATS.map(k => `<button class="m-oge${k === aktifKat ? " aktif" : ""}" type="button" data-mk="${esc(k)}">${esc(k === "Tümü" ? "Tüm Ürünler" : k)}<small>${say(k)}</small></button>`).join("");
   const kap = $("#kategoriler");
   if (KATS.length < 2) { kap.innerHTML = ""; katAnahtar = ""; return; }
-  const kay = AYAR.kh > 0 && !matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const hiz = katHizDeger();
+  const kay = hiz > 0;
   const anahtar = KATS.join("|") + "|" + kay + "|" + kap.clientWidth;
   if (anahtar !== katAnahtar || zorla) {
     katAnahtar = anahtar;
@@ -656,8 +658,9 @@ function katCiz(zorla) {
     kap.classList.toggle("sabit", !kay);
     kap.innerHTML = `<div class="kt" id="katSerit">${takim(0)}</div>`;
     if (kay) {
-      const t = $("#katSerit"), bir = t.scrollWidth || 1;
-      const kac = Math.max(1, Math.ceil(Math.max(kap.clientWidth, innerWidth) / bir) + 1); // bir yarı ekrandan geniş olmalı
+      const t = $("#katSerit"), bir = t.scrollWidth;
+      // bir yarı ekrandan geniş olmalı; ölçülemezse (sayfa henüz çizilmediyse) 3 takım yeter
+      const kac = bir > 100 ? Math.min(12, Math.ceil(Math.max(kap.clientWidth, innerWidth) / bir) + 1) : 3;
       t.innerHTML = Array.from({length: kac}, (_, i) => takim(i)).join("") + Array.from({length: kac}, () => takim(1)).join("");
     }
   }
@@ -667,10 +670,12 @@ function katCiz(zorla) {
 function katAktif() {
   document.querySelectorAll("#kategoriler .kat").forEach(b => b.classList.toggle("aktif", b.dataset.k === aktifKat));
 }
+// Hız ayarı hiç kaydedilmediyse veya eski bir ayar dosyası geldiyse varsayılan 30 px/sn
+function katHizDeger() { const h = Number(AYAR && AYAR.kh); return isFinite(h) && AYAR.kh !== undefined && AYAR.kh !== null && AYAR.kh !== "" ? h : 30; }
 function katHiz() {
-  const t = $("#katSerit"); if (!t || !(AYAR.kh > 0)) return;
+  const t = $("#katSerit"), hiz = katHizDeger(); if (!t || !(hiz > 0)) return;
   const yari = t.scrollWidth / 2;
-  if (yari > 0) t.style.setProperty("--kd", (yari / AYAR.kh).toFixed(2) + "s");
+  t.style.setProperty("--kd", (yari > 0 ? yari / hiz : 60).toFixed(2) + "s");
 }
 function katSec(k) {
   aktifKat = KATS.includes(k) ? k : "Tümü";
@@ -682,6 +687,7 @@ $("#kategoriler").addEventListener("pointerdown", () => { const t = $("#katSerit
 const katDevam = () => { clearTimeout(katBekle); katBekle = setTimeout(() => { const t = $("#katSerit"); if (t) t.classList.remove("dur"); }, 2500); };
 ["pointerup", "pointercancel", "pointerleave"].forEach(o => $("#kategoriler").addEventListener(o, katDevam));
 let katGen = innerWidth;
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => katCiz(true));
 addEventListener("resize", () => { if (Math.abs(innerWidth - katGen) > 40) { katGen = innerWidth; katCiz(); } });
 
 // ---------- Kayan görsel şeridi: sağdan sola, durmadan, kesintisiz döngü ----------
