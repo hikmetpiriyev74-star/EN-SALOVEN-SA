@@ -284,6 +284,8 @@ body:has(.s-perde.acik) .wa-yuzen{opacity:0;pointer-events:none}
 .bildirim{position:fixed;left:50%;bottom:92px;z-index:80;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--murekkep);color:#fff;border-radius:999px;padding:11px 20px;font-size:13px;display:flex;align-items:center;gap:12px;transition:.3s;white-space:nowrap;box-shadow:0 14px 30px -12px rgba(0,0,0,.45)}
 .bildirim.goster{opacity:1;transform:translate(-50%,0);pointer-events:auto;cursor:pointer}
 .bildirim u{color:var(--pudra);text-underline-offset:3px}
+body:has(.perde.acik) .bildirim{bottom:auto;top:18px;transform:translate(-50%,-20px)}
+body:has(.perde.acik) .bildirim.goster{transform:translate(-50%,0)}
 
 /* ---------- Tablet ---------- */
 @media (max-width:1020px){
@@ -649,7 +651,8 @@ function guncelle() {
   }
   a.textContent = "WhatsApp'tan Sipariş Ver";
   const f = fiyatYaz(u.fiyat);
-  a.href = waLink(`Merhaba, ${u.kod} kodlu "${u.ad}" ürününden sipariş vermek istiyorum.${f ? "\nFiyat: " + f : ""}\n${baglanti}`);
+  const pk = adetOf(u.id);
+  a.href = waLink(`Merhaba, ${u.kod} kodlu "${u.ad}" ürününden ${pk ? pk + " paket " : ""}sipariş vermek istiyorum.${f ? "\nFiyat: " + f : ""}\n${baglanti}`);
 }
 function kapat() {
   $("#perde").classList.remove("acik"); $("#pencere").classList.remove("acik");
@@ -698,6 +701,7 @@ function sepetKaydet(zipla) {
   r.textContent = t; r.hidden = !t;
   if (zipla && t) { r.classList.remove("zipla"); void r.offsetWidth; r.classList.add("zipla"); }
   $("#sepetAc").setAttribute("aria-label", t ? `Sepet, ${t} paket` : "Sepet");
+  if (secili && $("#pencere").classList.contains("acik")) guncelle();
   sepetCiz();
 }
 function sepetMesaj() {
